@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Prospecto — Prospectos oficiales de medicamentos en lectura clara</title>
+    <meta
+      name="description"
+      content="Consulta los prospectos oficiales de CIMA AEMPS en lectura clara y comprensible: para qué sirve, cómo tomarlo, efectos secundarios y botiquín offline."
+    />
+    <meta name="theme-color" content="#1e2432" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Prospecto" />
+
+    <link rel="canonical" href="__CANONICAL_URL__" />
+    <link rel="alternate" hreflang="es" href="__CANONICAL_URL__" />
+    <link rel="alternate" hreflang="x-default" href="__CANONICAL_URL__" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Prospecto" />
+    <meta property="og:url" content="__CANONICAL_URL__" />
+    <meta property="og:title" content="Prospecto — Prospectos oficiales de medicamentos en lectura clara" />
+    <meta
+      property="og:description"
+      content="Consulta los prospectos oficiales de CIMA AEMPS en lectura clara y comprensible: para qué sirve, cómo tomarlo, efectos secundarios y botiquín offline."
+    />
+    <meta property="og:image" content="__CANONICAL_URL__pwa-512x512.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Prospecto — Prospectos oficiales de medicamentos en lectura clara" />
+    <meta
+      name="twitter:description"
+      content="Consulta los prospectos oficiales de CIMA AEMPS en lectura clara y comprensible: para qué sirve, cómo tomarlo, efectos secundarios y botiquín offline."
+    />
+    <meta name="twitter:image" content="__CANONICAL_URL__pwa-512x512.png" />
+
+    <!-- Icons & Manifest -->
+    <link rel="manifest" href="__BASE__manifest.webmanifest" />
+    <link rel="icon" href="__BASE__favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="__BASE__favicon-32x32.png" />
+    <link rel="icon" type="image/svg+xml" href="__BASE__icon.svg" />
+    <link rel="apple-touch-icon" href="__BASE__apple-touch-icon.png" />
+
+    <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flicker before first paint -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('prospecto_theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "__CANONICAL_URL__#website",
+            "url": "__CANONICAL_URL__",
+            "name": "Prospecto",
+            "inLanguage": "es-ES"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "__CANONICAL_URL__#app",
+            "name": "Prospecto",
+            "url": "__CANONICAL_URL__",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "All",
+            "inLanguage": "es-ES",
+            "description": "Aplicación web progresiva para consultar los prospectos oficiales de CIMA AEMPS en lectura clara y estructurada.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "EUR"
+            }
+          },
+          {
+            "@type": "MedicalWebPage",
+            "@id": "__CANONICAL_URL__#webpage",
+            "url": "__CANONICAL_URL__",
+            "name": "Prospecto — Prospectos oficiales de medicamentos",
+            "inLanguage": "es-ES",
+            "about": {
+              "@type": "MedicalEntity",
+              "name": "Prospectos oficiales de medicamentos autorizados en España (AEMPS CIMA)"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Inicio",
+                "item": "__CANONICAL_URL__"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Buscador de prospectos",
+                "item": "__CANONICAL_URL__"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿De dónde proceden los prospectos de Prospecto?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Toda la información procede directamente de los documentos oficiales publicados por la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) a través de CIMA."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Puedo consultar medicamentos sin conexión a internet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sí. Prospecto incluye medicamentos frecuentes precargados y conserva en tu dispositivo los medicamentos que guardes en tu Botiquín para consultarlos incluso Offline."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Cómo busco por Código Nacional?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Introduce los 6 dígitos del Código Nacional que aparece en la caja del medicamento en el buscador para abrir directamente su ficha y prospecto oficial."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-[#1e2432] dark:text-slate-100 antialiased selection:bg-emerald-200 selection:text-slate-900 dark:selection:bg-[#6ee7b7]/30 dark:selection:text-slate-100">
+    <div id="app"></div>
+    <noscript>
+      <main style="max-width: 720px; margin: 2rem auto; padding: 1.5rem; font-family: system-ui, sans-serif; line-height: 1.6;">
+        <h1>Prospecto — Prospectos oficiales de medicamentos</h1>
+        <p>
+          Consulta los prospectos oficiales de medicamentos autorizados por la AEMPS (CIMA) en un formato claro,
+          estructurado y comprensible: para qué sirve, cómo tomarlo, precauciones y posibles efectos adversos.
+        </p>
+        <p>Activa JavaScript en tu navegador para utilizar el buscador interactivo, el lector de voz y tu botiquín offline.</p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

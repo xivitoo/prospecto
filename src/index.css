@@ -5,6 +5,8 @@
   :root {
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --leaflet-font-size: 16px;
+    --text-scale: 1;
   }
 
   html {
@@ -76,6 +78,56 @@
   }
   .native-scroll::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* Proportional text zoom across all readable content */
+.scale-text-scope {
+  font-size: calc(1rem * var(--text-scale, 1));
+}
+
+.scale-text-scope .text-\[10px\] {
+  font-size: calc(10px * var(--text-scale, 1));
+}
+
+.scale-text-scope .text-\[11px\] {
+  font-size: calc(11px * var(--text-scale, 1));
+}
+
+.scale-text-scope .text-xs {
+  font-size: calc(0.75rem * var(--text-scale, 1));
+  line-height: calc(1.1rem * var(--text-scale, 1));
+}
+
+.scale-text-scope .text-sm {
+  font-size: calc(0.875rem * var(--text-scale, 1));
+  line-height: calc(1.32rem * var(--text-scale, 1));
+}
+
+.scale-text-scope .text-base {
+  font-size: calc(1rem * var(--text-scale, 1));
+  line-height: calc(1.5rem * var(--text-scale, 1));
+}
+
+.scale-text-scope .text-lg {
+  font-size: calc(1.125rem * var(--text-scale, 1));
+  line-height: calc(1.65rem * var(--text-scale, 1));
+}
+
+.scale-text-scope .text-xl {
+  font-size: calc(1.25rem * var(--text-scale, 1));
+  line-height: calc(1.75rem * var(--text-scale, 1));
+}
+
+.scale-text-scope .text-2xl {
+  font-size: calc(1.5rem * var(--text-scale, 1));
+  line-height: calc(2rem * var(--text-scale, 1));
+}
+
+@media (min-width: 640px) {
+  .scale-text-scope .sm\:text-2xl {
+    font-size: calc(1.5rem * var(--text-scale, 1));
+    line-height: calc(2rem * var(--text-scale, 1));
   }
 }
 

@@ -181,7 +181,7 @@ export class LeafletViewer {
             <button
               type="button"
               data-toggle-save
-              class="flex h-10 items-center gap-1.5 rounded-xl border px-3.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 active:scale-[0.98] ${
+              class="flex min-h-10 items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 active:scale-[0.98] ${
                 this.savedItem
                   ? 'border-emerald-700/30 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:border-[#6ee7b7]/35 dark:bg-[#6ee7b7]/15 dark:text-[#6ee7b7] dark:hover:bg-[#6ee7b7]/25'
                   : 'border-emerald-700/20 bg-emerald-700 text-white hover:bg-emerald-800 dark:border-[#6ee7b7]/30 dark:bg-[#6ee7b7]/20 dark:text-[#6ee7b7] dark:hover:bg-[#6ee7b7]/30'
@@ -195,7 +195,7 @@ export class LeafletViewer {
               href="${whatsappHref}"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex h-10 items-center gap-1.5 rounded-xl border border-slate-200/80 bg-slate-50 px-3.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 active:scale-[0.98] dark:border-[#343e52] dark:bg-[#2a3346] dark:text-slate-200 dark:hover:bg-[#343e52]"
+              class="flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-200/80 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 active:scale-[0.98] dark:border-[#343e52] dark:bg-[#2a3346] dark:text-slate-200 dark:hover:bg-[#343e52]"
             >
               <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
               <span>WhatsApp</span>
@@ -204,7 +204,7 @@ export class LeafletViewer {
             <button
               type="button"
               data-copy-link
-              class="flex h-10 items-center gap-1.5 rounded-xl border border-slate-200/80 bg-slate-50 px-3.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 active:scale-[0.98] dark:border-[#343e52] dark:bg-[#2a3346] dark:text-slate-200 dark:hover:bg-[#343e52]"
+              class="flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-200/80 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 active:scale-[0.98] dark:border-[#343e52] dark:bg-[#2a3346] dark:text-slate-200 dark:hover:bg-[#343e52]"
             >
               <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <span data-copy-label>Copiar enlace</span>
@@ -393,17 +393,38 @@ export class LeafletViewer {
     };
 
     if (this.activeTab === 'resumen') {
+      const orderedSections = [...sections]
+        .filter((s) => Boolean(parsed.cleanedSections[String(s.seccion)]))
+        .sort((a, b) => Number(a.seccion) - Number(b.seccion));
+
+      const fullLeafletHtml =
+        orderedSections.length > 0
+          ? orderedSections
+              .map((sec, idx) => {
+                const secId = String(sec.seccion);
+                const html = parsed.cleanedSections[secId];
+                const title = sec.titulo || `Sección ${secId}`;
+                return `
+                  <div class="${idx > 0 ? 'border-t border-slate-200/70 pt-6 dark:border-[#343e52]' : ''}">
+                    <h3 class="mb-3 text-lg font-bold text-slate-900 dark:text-slate-100" style="text-wrap: balance;">${escapeHtml(title)}</h3>
+                    <div class="leaflet-prose text-slate-800 dark:text-slate-200">${html}</div>
+                  </div>
+                `;
+              })
+              .join('')
+          : `<p class="text-sm text-slate-500 dark:text-slate-400">El texto completo del prospecto no está disponible en formato segmentado para este medicamento.</p>`;
+
       return `
         <section class="rounded-3xl border border-slate-200/80 bg-white p-5 sm:p-6 dark:border-[#343e52] dark:bg-[#242c3c]">
           <h2 class="text-base font-bold text-slate-900 dark:text-slate-100">En resumen</h2>
           <div class="mt-4 grid gap-3">
             <div class="rounded-2xl border border-sky-200/70 bg-sky-50/50 p-4 dark:border-[#93c5fd]/20 dark:bg-[#2a3346]">
               <div class="text-xs font-bold text-sky-800 dark:text-[#93c5fd]">Qué es y para qué sirve</div>
-              <p class="mt-1 text-sm leading-relaxed text-slate-800 dark:text-slate-200">${escapeHtml(parsed.summaryWhat || 'Consulta el apartado completo debajo.')}</p>
+              <p class="mt-1 text-sm leading-relaxed text-slate-800 dark:text-slate-200">${escapeHtml(parsed.summaryWhat || 'Consulta el prospecto completo debajo.')}</p>
             </div>
             <div class="rounded-2xl border border-emerald-200/70 bg-emerald-50/50 p-4 dark:border-[#6ee7b7]/20 dark:bg-[#2a3346]">
               <div class="text-xs font-bold text-emerald-800 dark:text-[#6ee7b7]">Cómo tomarlo</div>
-              <p class="mt-1 text-sm leading-relaxed text-slate-800 dark:text-slate-200">${escapeHtml(parsed.summaryHow || 'Sigue exactamente la pauta indicada por tu médico o en el apartado Cómo tomar.')}</p>
+              <p class="mt-1 text-sm leading-relaxed text-slate-800 dark:text-slate-200">${escapeHtml(parsed.summaryHow || 'Sigue exactamente la pauta indicada por tu médico o en el prospecto completo.')}</p>
             </div>
             <div class="rounded-2xl border border-amber-200/70 bg-amber-50/50 p-4 dark:border-[#fde68a]/20 dark:bg-[#2a3346]">
               <div class="text-xs font-bold text-amber-800 dark:text-[#fde68a]">Avisos clave</div>
@@ -412,18 +433,20 @@ export class LeafletViewer {
                   ? `<ul class="mt-1.5 space-y-1 text-sm text-slate-800 dark:text-slate-200">${parsed.summaryWarnings
                       .map((w) => `<li>• ${escapeHtml(w)}</li>`)
                       .join('')}</ul>`
-                  : `<p class="mt-1 text-sm text-slate-700 dark:text-slate-300">Revisa la pestaña Avisos antes de iniciar el tratamiento.</p>`
+                  : `<p class="mt-1 text-sm text-slate-700 dark:text-slate-300">Revisa las advertencias en el prospecto completo antes de iniciar el tratamiento.</p>`
               }
             </div>
           </div>
         </section>
 
         <section class="rounded-3xl border border-slate-200/80 bg-white p-5 sm:p-6 dark:border-[#343e52] dark:bg-[#242c3c]">
-          ${getSecHtml('1', '1. Qué es y para qué se utiliza')}
-        </section>
-
-        <section class="rounded-3xl border border-slate-200/80 bg-white p-5 sm:p-6 dark:border-[#343e52] dark:bg-[#242c3c]">
-          ${getSecHtml('5', '5. Conservación')}
+          <div class="mb-5 border-b border-slate-200/70 pb-4 dark:border-[#343e52]">
+            <h2 class="text-lg font-bold text-slate-900 dark:text-slate-100">Prospecto completo</h2>
+            <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Texto oficial íntegro de la AEMPS</p>
+          </div>
+          <div class="space-y-6">
+            ${fullLeafletHtml}
+          </div>
         </section>
       `;
     }
@@ -443,7 +466,7 @@ export class LeafletViewer {
               <button
                 type="button"
                 data-dose-interval="${h}"
-                class="font-mono-tabular flex h-10 items-center justify-center rounded-xl border px-3 text-xs font-semibold transition active:scale-[0.98] ${
+                class="font-mono-tabular flex min-h-10 items-center justify-center rounded-xl border px-3 py-1.5 text-xs font-semibold transition active:scale-[0.98] ${
                   this.doseIntervalHours === h
                     ? 'border-emerald-700/30 bg-emerald-700 text-white dark:border-[#6ee7b7]/35 dark:bg-[#6ee7b7]/20 dark:text-[#6ee7b7]'
                     : 'border-slate-200/80 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-[#343e52] dark:bg-[#2a3346] dark:text-slate-200 dark:hover:bg-[#343e52]'

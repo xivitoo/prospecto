@@ -16,7 +16,7 @@ export class QuickStartModal {
       'fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm';
 
     wrapper.innerHTML = `
-      <div class="w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-6 shadow-2xl dark:border-[#343e52] dark:bg-[#242c3c]" role="dialog" aria-modal="true" aria-label="Selector rápido de medicamentos">
+      <div class="scale-text-scope w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-6 shadow-2xl dark:border-[#343e52] dark:bg-[#242c3c]" role="dialog" aria-modal="true" aria-label="Selector rápido de medicamentos">
         <div class="flex items-center justify-between gap-3">
           <div class="h-12 w-12 overflow-hidden rounded-2xl bg-black ring-1 ring-slate-200/60 dark:ring-[#343e52]">
             <img src="${LOGO_URL}" alt="Prospecto" class="h-full w-full object-cover" />

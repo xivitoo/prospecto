@@ -192,7 +192,7 @@ class ProspectoApp {
             </div>
           </div>
 
-          <div id="desktop-panel-scroll" class="native-scroll flex-1 overflow-y-auto bg-slate-50/70 p-3.5 dark:bg-[#1e2432]/50"></div>
+          <div id="desktop-panel-scroll" class="native-scroll scale-text-scope flex-1 overflow-y-auto bg-slate-50/70 p-3.5 dark:bg-[#1e2432]/50"></div>
 
           <div id="desktop-voice-slot" class="border-t border-slate-200/70 px-3 py-2 dark:border-[#343e52] ${activeVoiceState ? '' : 'hidden'}"></div>
 
@@ -262,7 +262,7 @@ class ProspectoApp {
             </div>
 
             <!-- Línea discreta de estado (sin mencionar la palabra prohibida) -->
-            <div class="mt-2 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+            <div class="scale-text-scope mt-2 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
               <span data-status-line>${this.getStatusLineText()}</span>
               <span class="font-mono-tabular hidden sm:inline" data-font-readout>${this.state.fontSize}px</span>
             </div>
@@ -271,7 +271,7 @@ class ProspectoApp {
           <!-- Visor legible del prospecto -->
           <main
             id="leaflet-scroll-container"
-            class="native-scroll flex-1 overflow-y-auto px-3.5 py-5 pb-36 sm:px-6 lg:px-8 lg:pb-10"
+            class="native-scroll scale-text-scope flex-1 overflow-y-auto px-3.5 py-5 pb-36 sm:px-6 lg:px-8 lg:pb-10"
           ></main>
 
           <!-- Minicontrol de voz en móvil -->
@@ -308,7 +308,7 @@ class ProspectoApp {
             </button>
           </div>
 
-          <div id="mobile-panel-scroll" class="native-scroll flex-1 overflow-y-auto px-3 pb-4"></div>
+          <div id="mobile-panel-scroll" class="native-scroll scale-text-scope flex-1 overflow-y-auto px-3 pb-4"></div>
         </section>
 
         <!-- Barra inferior fija de 3 pestañas nativas en móvil -->
@@ -514,7 +514,7 @@ class ProspectoApp {
     });
 
     document.querySelector('[data-font-inc]')?.addEventListener('click', () => {
-      this.state.fontSize = Math.min(22, this.state.fontSize + 1);
+      this.state.fontSize = Math.min(24, this.state.fontSize + 1);
       saveFontSize(this.state.fontSize);
       const readout = document.querySelector('[data-font-readout]');
       if (readout) readout.textContent = `${this.state.fontSize}px`;

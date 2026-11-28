@@ -63,7 +63,7 @@ export function saveTheme(theme: ThemeMode): void {
 export function getStoredFontSize(): number {
   try {
     const raw = Number(localStorage.getItem(KEYS.fontSize));
-    if (Number.isFinite(raw) && raw >= 14 && raw <= 22) return raw;
+    if (Number.isFinite(raw) && raw >= 14 && raw <= 24) return raw;
   } catch {
     // ignore
   }
@@ -71,13 +71,14 @@ export function getStoredFontSize(): number {
 }
 
 export function saveFontSize(size: number): void {
-  const clamped = Math.min(22, Math.max(14, size));
+  const clamped = Math.min(24, Math.max(14, size));
   try {
     localStorage.setItem(KEYS.fontSize, String(clamped));
   } catch {
     // ignore
   }
   document.documentElement.style.setProperty('--leaflet-font-size', `${clamped}px`);
+  document.documentElement.style.setProperty('--text-scale', String(clamped / 16));
 }
 
 export function getQuickStarted(): boolean {

@@ -45,35 +45,35 @@ export class MedPanelContent {
     nregistro: string;
     nombre: string;
     subtitle: string;
-    metaLine: string;
+    metaHtml: string;
     formaNombre?: string;
     selected: boolean;
     extraRightHtml?: string;
   }): string {
     const mono = getMedMonogram(params.nombre, params.formaNombre);
     const activeRow = params.selected
-      ? 'border-emerald-700/35 bg-emerald-50/70 dark:border-[#6ee7b7]/35 dark:bg-[#2a3346]'
-      : 'border-slate-200/80 bg-white hover:bg-slate-50 dark:border-[#343e52] dark:bg-[#242c3c] dark:hover:bg-[#2a3346]';
+      ? 'bg-neutral-100 dark:bg-[#1c1c1c]'
+      : 'bg-transparent hover:bg-neutral-50 dark:hover:bg-[#1c1c1c]/70';
 
     return `
-      <div class="group flex items-stretch gap-2 rounded-2xl border p-2.5 transition active:scale-[0.99] ${activeRow}">
+      <div class="group flex min-h-[62px] items-center gap-2 px-3 py-2.5 transition duration-150 ${activeRow}">
         <button
           type="button"
           data-select-med="${escapeHtml(params.nregistro)}"
-          class="flex min-w-0 flex-1 items-center gap-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 rounded-xl"
+          class="flex min-h-[44px] min-w-0 flex-1 items-center gap-3 rounded-xl text-left transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] dark:focus-visible:ring-white"
         >
           <div class="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl border ${mono.bgClass} ${mono.borderClass}">
             <span class="text-xs font-bold tracking-tight ${mono.textClass}">${escapeHtml(mono.initials)}</span>
             <span class="text-[9px] font-medium leading-none opacity-80 ${mono.textClass}">${escapeHtml(mono.formShort)}</span>
           </div>
           <div class="min-w-0 flex-1">
-            <div class="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">${escapeHtml(formatShortMedName(params.nombre))}</div>
+            <div class="truncate text-sm font-semibold text-neutral-950 dark:text-neutral-100">${escapeHtml(formatShortMedName(params.nombre))}</div>
             ${
               params.subtitle
-                ? `<div class="truncate text-xs text-slate-600 dark:text-slate-300">${escapeHtml(params.subtitle)}</div>`
+                ? `<div class="truncate text-xs text-neutral-600 dark:text-neutral-300">${escapeHtml(params.subtitle)}</div>`
                 : ''
             }
-            <div class="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(params.metaLine)}</div>
+            <div class="mt-0.5 truncate text-[11px] text-neutral-500 dark:text-neutral-400">${params.metaHtml}</div>
           </div>
         </button>
         ${params.extraRightHtml || ''}
@@ -115,24 +115,24 @@ export class MedPanelContent {
   private renderSearchTab(state: MedPanelState): void {
     const listHtml = state.searching
       ? `<div class="flex flex-col items-center justify-center py-12 text-center">
-          <div class="h-7 w-7 animate-spin rounded-full border-2 border-slate-300 border-t-emerald-700 dark:border-[#343e52] dark:border-t-[#6ee7b7]"></div>
-          <p class="mt-3 text-xs font-medium text-slate-500 dark:text-slate-400">Buscando prospectos oficiales…</p>
+          <div class="h-7 w-7 animate-spin rounded-full border-2 border-neutral-300 border-t-neutral-950 dark:border-neutral-700 dark:border-t-white"></div>
+          <p class="mt-3 text-xs font-medium text-neutral-500 dark:text-neutral-400">Buscando prospectos oficiales…</p>
         </div>`
       : state.searchErrorOffline
-        ? `<div class="rounded-2xl border border-amber-200/80 bg-amber-50/70 p-4 text-center dark:border-[#fde68a]/25 dark:bg-[#2a3346]">
-            <p class="text-sm font-semibold text-slate-900 dark:text-slate-100">Sin conexión en este momento</p>
-            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">No podemos consultar nuevos medicamentos fuera de tu dispositivo mientras estés Offline.</p>
+        ? `<div class="rounded-2xl border border-neutral-200 bg-white/95 p-4 text-center dark:border-neutral-800 dark:bg-[#171717]/95">
+            <p class="text-sm font-semibold text-neutral-950 dark:text-neutral-100">Sin conexión en este momento</p>
+            <p class="mt-1 text-xs text-neutral-500 dark:text-neutral-400">No podemos consultar nuevos medicamentos fuera de tu dispositivo mientras estés Offline.</p>
             <div class="mt-3 flex flex-wrap justify-center gap-2">
-              <button type="button" data-retry-online class="flex h-10 items-center justify-center rounded-xl bg-emerald-700 px-3.5 text-xs font-semibold text-white transition hover:bg-emerald-800 active:scale-[0.98] dark:bg-[#6ee7b7]/20 dark:text-[#6ee7b7] dark:hover:bg-[#6ee7b7]/30">Reintentar Online</button>
-              <button type="button" data-open-offline class="flex h-10 items-center justify-center rounded-xl border border-slate-200/80 bg-white px-3.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 active:scale-[0.98] dark:border-[#343e52] dark:bg-[#242c3c] dark:text-slate-200 dark:hover:bg-[#343e52]">Ver botiquín y respaldo Offline</button>
+              <button type="button" data-retry-online class="flex min-h-[44px] items-center justify-center rounded-xl bg-neutral-900 px-3.5 text-xs font-semibold text-white transition duration-150 hover:bg-neutral-800 active:scale-[0.98] dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200">Reintentar Online</button>
+              <button type="button" data-open-offline class="flex min-h-[44px] items-center justify-center rounded-xl border border-neutral-200 bg-neutral-50 px-3.5 text-xs font-semibold text-neutral-950 transition duration-150 hover:bg-neutral-100 active:scale-[0.98] dark:border-neutral-800 dark:bg-[#1c1c1c] dark:text-neutral-100 dark:hover:bg-neutral-800">Ver botiquín y respaldo Offline</button>
             </div>
           </div>`
         : state.searchResults.length === 0
-          ? `<div class="rounded-2xl border border-slate-200/80 bg-white p-6 text-center dark:border-[#343e52] dark:bg-[#242c3c]">
-              <p class="text-sm font-medium text-slate-800 dark:text-slate-200">No se han encontrado coincidencias</p>
-              <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Prueba con el principio activo, otro nombre comercial o un Código Nacional de 6 dígitos.</p>
+          ? `<div class="rounded-2xl border border-neutral-200 bg-white/95 p-6 text-center dark:border-neutral-800 dark:bg-[#171717]/95">
+              <p class="text-sm font-medium text-neutral-950 dark:text-neutral-100">No se han encontrado coincidencias</p>
+              <p class="mt-1 text-xs text-neutral-500 dark:text-neutral-400">Prueba con el principio activo, otro nombre comercial o un Código Nacional de 6 dígitos.</p>
             </div>`
-          : `<div class="space-y-2">
+          : `<div class="overflow-hidden rounded-2xl border border-neutral-200 bg-white/95 divide-y divide-neutral-100 dark:border-neutral-800 dark:bg-[#171717]/95 dark:divide-neutral-800">
               ${state.searchResults
                 .map((med) => {
                   const metaParts = [
@@ -144,7 +144,7 @@ export class MedPanelContent {
                     nregistro: med.nregistro,
                     nombre: med.nombre,
                     subtitle: med.pactivos || '',
-                    metaLine: metaParts.join(' · '),
+                    metaHtml: escapeHtml(metaParts.join(' · ')),
                     formaNombre:
                       med.formaFarmaceuticaSimplificada?.nombre || med.formaFarmaceutica?.nombre,
                     selected: med.nregistro === state.selectedNregistro,
@@ -156,19 +156,19 @@ export class MedPanelContent {
     this.container.innerHTML = `
       <div class="space-y-3">
         <div class="relative">
-          <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 dark:text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400 dark:text-neutral-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input
             id="panel-search-input"
             type="search"
             value="${escapeHtml(state.query)}"
             placeholder="Medicamento, principio activo o CN (6 dígitos)"
             autocomplete="off"
-            class="h-11 w-full rounded-xl border border-slate-200/80 bg-white pl-10 pr-9 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:border-[#343e52] dark:bg-[#1e2432] dark:text-slate-100 dark:placeholder:text-slate-500"
+            class="min-h-[46px] w-full rounded-xl border border-neutral-200 bg-white pl-10 pr-11 text-sm text-neutral-950 placeholder:text-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 dark:border-neutral-800 dark:bg-[#0f0f0f] dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus-visible:ring-white"
           />
           ${
             state.query
-              ? `<button type="button" data-clear-search aria-label="Limpiar búsqueda" class="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-[#2a3346] dark:hover:text-slate-200">
-                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              ? `<button type="button" data-clear-search aria-label="Limpiar búsqueda" class="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-xl text-neutral-400 transition duration-150 hover:bg-neutral-100 hover:text-neutral-950 dark:hover:bg-[#1c1c1c] dark:hover:text-white">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>`
               : ''
           }
@@ -180,10 +180,10 @@ export class MedPanelContent {
             <button
               type="button"
               data-filter-btn="${f.id}"
-              class="flex h-9 items-center justify-center whitespace-nowrap rounded-lg border px-3 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 active:scale-[0.98] ${
+              class="flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl border px-3 text-xs font-semibold transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] dark:focus-visible:ring-white ${
                 state.filter === f.id
-                  ? 'border-emerald-700/30 bg-emerald-700 text-white dark:border-[#6ee7b7]/35 dark:bg-[#6ee7b7]/20 dark:text-[#6ee7b7]'
-                  : 'border-slate-200/80 bg-white text-slate-700 hover:bg-slate-100 dark:border-[#343e52] dark:bg-[#2a3346] dark:text-slate-300 dark:hover:bg-[#343e52]'
+                  ? 'border-neutral-900 bg-neutral-900 text-white hover:bg-neutral-800 dark:border-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200'
+                  : 'border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-100 dark:border-neutral-800 dark:bg-[#1c1c1c] dark:text-neutral-300 dark:hover:bg-neutral-800'
               }"
             >
               ${f.label}
@@ -221,33 +221,35 @@ export class MedPanelContent {
   private renderFrequentTab(state: MedPanelState): void {
     if (state.commonMeds.length === 0) {
       this.container.innerHTML = `
-        <div class="rounded-2xl border border-slate-200/80 bg-white p-6 text-center dark:border-[#343e52] dark:bg-[#242c3c]">
-          <p class="text-sm font-medium text-slate-800 dark:text-slate-200">Cargando medicamentos frecuentes…</p>
+        <div class="rounded-2xl border border-neutral-200 bg-white/95 p-6 text-center dark:border-neutral-800 dark:bg-[#171717]/95">
+          <p class="text-sm font-medium text-neutral-950 dark:text-neutral-100">Cargando medicamentos frecuentes…</p>
         </div>
       `;
       return;
     }
 
     this.container.innerHTML = `
-      <div class="space-y-2">
-        <p class="px-1 text-xs text-slate-500 dark:text-slate-400">
+      <div class="space-y-3">
+        <p class="px-1 text-xs text-neutral-500 dark:text-neutral-400">
           Prospectos oficiales precargados para consulta inmediata incluso Offline.
         </p>
-        ${state.commonMeds
-          .map((entry) => {
-            const med = entry.detail;
-            const meta = [entry.category, med.receta ? 'Con receta' : 'Sin receta'].join(' · ');
-            return this.renderMedRow({
-              nregistro: med.nregistro,
-              nombre: med.nombre,
-              subtitle: med.pactivos || '',
-              metaLine: meta,
-              formaNombre:
-                med.formaFarmaceuticaSimplificada?.nombre || med.formaFarmaceutica?.nombre,
-              selected: med.nregistro === state.selectedNregistro,
-            });
-          })
-          .join('')}
+        <div class="overflow-hidden rounded-2xl border border-neutral-200 bg-white/95 divide-y divide-neutral-100 dark:border-neutral-800 dark:bg-[#171717]/95 dark:divide-neutral-800">
+          ${state.commonMeds
+            .map((entry) => {
+              const med = entry.detail;
+              const meta = [entry.category, med.receta ? 'Con receta' : 'Sin receta'].join(' · ');
+              return this.renderMedRow({
+                nregistro: med.nregistro,
+                nombre: med.nombre,
+                subtitle: med.pactivos || '',
+                metaHtml: escapeHtml(meta),
+                formaNombre:
+                  med.formaFarmaceuticaSimplificada?.nombre || med.formaFarmaceutica?.nombre,
+                selected: med.nregistro === state.selectedNregistro,
+              });
+            })
+            .join('')}
+        </div>
       </div>
     `;
     this.bindSharedRowEvents();
@@ -256,18 +258,18 @@ export class MedPanelContent {
   private renderCabinetTab(state: MedPanelState): void {
     const savedHtml =
       state.cabinet.length === 0
-        ? `<div class="rounded-2xl border border-slate-200/80 bg-white p-5 text-center dark:border-[#343e52] dark:bg-[#242c3c]">
-            <p class="text-sm font-semibold text-slate-900 dark:text-slate-100">Tu botiquín está vacío</p>
-            <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Abre cualquier medicamento y pulsa <strong>Guardar</strong> para tener su prospecto siempre disponible sin conexión.</p>
+        ? `<div class="rounded-2xl border border-neutral-200 bg-white/95 p-5 text-center dark:border-neutral-800 dark:bg-[#171717]/95">
+            <p class="text-sm font-semibold text-neutral-950 dark:text-neutral-100">Tu botiquín está vacío</p>
+            <p class="mt-1 text-xs text-neutral-500 dark:text-neutral-400">Abre cualquier medicamento y pulsa <strong>Guardar</strong> para tener su prospecto siempre disponible sin conexión.</p>
           </div>`
-        : `<div class="space-y-2">
+        : `<div class="overflow-hidden rounded-2xl border border-neutral-200 bg-white/95 divide-y divide-neutral-100 dark:border-neutral-800 dark:bg-[#171717]/95 dark:divide-neutral-800">
             ${state.cabinet
               .map((item) =>
                 this.renderMedRow({
                   nregistro: item.nregistro,
                   nombre: item.nombre,
                   subtitle: item.pactivos,
-                  metaLine: `${item.tag} · ${item.receta ? 'Con receta' : 'Sin receta'}`,
+                  metaHtml: `<span class="mono-filter inline-block">${escapeHtml(item.tag)}</span> · ${item.receta ? 'Con receta' : 'Sin receta'}`,
                   formaNombre: item.formaNombre,
                   selected: item.nregistro === state.selectedNregistro,
                   extraRightHtml: `
@@ -275,7 +277,7 @@ export class MedPanelContent {
                       type="button"
                       data-remove-cabinet="${escapeHtml(item.nregistro)}"
                       aria-label="Quitar del botiquín"
-                      class="flex h-11 w-9 shrink-0 items-center justify-center rounded-xl text-slate-400 transition hover:bg-rose-50 hover:text-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:hover:bg-[#fda4af]/15 dark:hover:text-[#fda4af]"
+                      class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-neutral-400 transition duration-150 hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] dark:hover:bg-[#1c1c1c] dark:hover:text-white dark:focus-visible:ring-white"
                     >
                       <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
                     </button>
@@ -289,15 +291,15 @@ export class MedPanelContent {
       state.history.length > 0
         ? `
           <div class="pt-4">
-            <h3 class="mb-2 px-1 text-xs font-semibold text-slate-500 dark:text-slate-400">Consultados recientemente</h3>
-            <div class="space-y-2">
+            <h3 class="mb-2 px-1 text-xs font-semibold text-neutral-500 dark:text-neutral-400">Consultados recientemente</h3>
+            <div class="overflow-hidden rounded-2xl border border-neutral-200 bg-white/95 divide-y divide-neutral-100 dark:border-neutral-800 dark:bg-[#171717]/95 dark:divide-neutral-800">
               ${state.history
                 .map((h) =>
                   this.renderMedRow({
                     nregistro: h.nregistro,
                     nombre: h.nombre,
                     subtitle: h.pactivos,
-                    metaLine: `Reg. ${h.nregistro}`,
+                    metaHtml: `<span class="font-mono-tabular">Reg. ${escapeHtml(h.nregistro)}</span>`,
                     formaNombre: h.formaNombre,
                     selected: h.nregistro === state.selectedNregistro,
                   }),
@@ -310,8 +312,8 @@ export class MedPanelContent {
 
     this.container.innerHTML = `
       <div class="space-y-3">
-        <div class="px-1 text-xs text-slate-500 dark:text-slate-400">
-          Botiquín guardado en este dispositivo (${state.cabinet.length})
+        <div class="px-1 text-xs text-neutral-500 dark:text-neutral-400">
+          Botiquín guardado en este dispositivo (<span class="font-mono-tabular">${state.cabinet.length}</span>)
         </div>
         ${savedHtml}
         ${historyHtml}

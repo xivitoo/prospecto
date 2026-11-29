@@ -213,7 +213,7 @@ export class VoiceReaderBar {
     const ctx = this.waveCtx;
     if (!canvas || !ctx) return;
 
-    const w = 72;
+    const w = 68;
     const h = 24;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (canvas.width !== w * dpr) {
@@ -227,11 +227,11 @@ export class VoiceReaderBar {
     const isDark = document.documentElement.classList.contains('dark');
     ctx.fillStyle = this.isPlaying
       ? isDark
-        ? '#6ee7b7'
-        : '#047857'
+        ? '#fafafa'
+        : '#0a0a0a'
       : isDark
-        ? '#64748b'
-        : '#94a3b8';
+        ? '#525252'
+        : '#a3a3a3';
 
     const bars = 12;
     const gap = 3;
@@ -267,12 +267,12 @@ export class VoiceReaderBar {
           : 'Tempor.';
 
     this.container.innerHTML = `
-      <div class="flex items-center gap-2 rounded-2xl border border-slate-200/90 bg-white/95 px-2.5 py-2 shadow-sm backdrop-blur-md dark:border-[#343e52] dark:bg-[#242c3c]/95">
+      <div class="flex items-center gap-1.5 rounded-2xl border border-neutral-200 bg-white/95 px-2 py-1.5 shadow-sm backdrop-blur-md dark:border-neutral-800 dark:bg-[#171717]/95">
         <button
           type="button"
           data-voice-prev
           aria-label="Sección anterior"
-          class="flex h-10 w-9 shrink-0 items-center justify-center rounded-xl text-slate-600 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 active:scale-[0.98] dark:text-slate-300 dark:hover:bg-[#2a3346]"
+          class="flex min-h-[44px] w-10 shrink-0 items-center justify-center rounded-xl text-neutral-600 transition duration-150 hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] dark:text-neutral-400 dark:hover:bg-[#1c1c1c] dark:hover:text-white dark:focus-visible:ring-white"
         >
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
         </button>
@@ -281,12 +281,12 @@ export class VoiceReaderBar {
           type="button"
           data-voice-play
           aria-label="${this.isPlaying ? 'Pausar lectura en voz alta' : 'Escuchar prospecto en voz alta'}"
-          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-700 text-white transition hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 active:scale-[0.98] dark:bg-[#6ee7b7]/20 dark:text-[#6ee7b7] dark:hover:bg-[#6ee7b7]/30"
+          class="flex min-h-[44px] w-11 shrink-0 items-center justify-center rounded-xl bg-neutral-900 text-white transition duration-150 hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 dark:focus-visible:ring-white"
         >
           ${
             this.isPlaying
-              ? '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>'
-              : '<svg class="h-4 w-4 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>'
+              ? '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>'
+              : '<svg class="h-4 w-4 translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>'
           }
         </button>
 
@@ -294,25 +294,25 @@ export class VoiceReaderBar {
           type="button"
           data-voice-next
           aria-label="Siguiente sección"
-          class="flex h-10 w-9 shrink-0 items-center justify-center rounded-xl text-slate-600 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 active:scale-[0.98] dark:text-slate-300 dark:hover:bg-[#2a3346]"
+          class="flex min-h-[44px] w-10 shrink-0 items-center justify-center rounded-xl text-neutral-600 transition duration-150 hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] dark:text-neutral-400 dark:hover:bg-[#1c1c1c] dark:hover:text-white dark:focus-visible:ring-white"
         >
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
         </button>
 
         <div class="min-w-0 flex-1 px-1">
-          <div class="truncate text-xs font-semibold text-slate-900 dark:text-slate-100">${this.escape(sec.title)}</div>
-          <div class="truncate text-[11px] text-slate-500 dark:text-slate-400">
+          <div class="truncate text-xs font-semibold text-neutral-950 dark:text-neutral-100">${this.escape(sec.title)}</div>
+          <div class="truncate text-[11px] text-neutral-500 dark:text-neutral-400">
             <span class="font-mono-tabular">${this.currentIndex + 1}/${this.sections.length}</span> · ${this.escape(this.medName)}
           </div>
         </div>
 
-        <canvas data-voice-wave class="hidden h-6 w-[72px] shrink-0 sm:block" aria-hidden="true"></canvas>
+        <canvas data-voice-wave class="mono-filter hidden h-6 w-[68px] shrink-0 sm:block" aria-hidden="true"></canvas>
 
         <button
           type="button"
           data-voice-rate
           aria-label="Cambiar velocidad de lectura"
-          class="font-mono-tabular flex h-9 shrink-0 items-center justify-center rounded-lg border border-slate-200/80 bg-slate-50 px-2 text-xs font-medium text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 active:scale-[0.98] dark:border-[#343e52] dark:bg-[#2a3346] dark:text-slate-200 dark:hover:bg-[#343e52]"
+          class="font-mono-tabular flex min-h-[44px] shrink-0 items-center justify-center rounded-xl border border-neutral-200 bg-neutral-50 px-2.5 text-xs font-semibold text-neutral-950 transition duration-150 hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] dark:border-neutral-800 dark:bg-[#1c1c1c] dark:text-neutral-100 dark:hover:bg-neutral-800 dark:focus-visible:ring-white"
         >
           ${this.rate}x
         </button>
@@ -321,7 +321,7 @@ export class VoiceReaderBar {
           type="button"
           data-voice-sleep
           aria-label="Temporizador de pausa automática"
-          class="font-mono-tabular flex h-9 shrink-0 items-center justify-center rounded-lg border border-slate-200/80 bg-slate-50 px-2 text-[11px] font-medium text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 active:scale-[0.98] dark:border-[#343e52] dark:bg-[#2a3346] dark:text-slate-200 dark:hover:bg-[#343e52]"
+          class="font-mono-tabular flex min-h-[44px] shrink-0 items-center justify-center rounded-xl border border-neutral-200 bg-neutral-50 px-2.5 text-[11px] font-semibold text-neutral-950 transition duration-150 hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] dark:border-neutral-800 dark:bg-[#1c1c1c] dark:text-neutral-100 dark:hover:bg-neutral-800 dark:focus-visible:ring-white"
         >
           <span data-voice-timer>${timerLabel}</span>
         </button>

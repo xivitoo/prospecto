@@ -32,26 +32,26 @@ export const SECTION_TITLES: Record<string, string> = {
   '6': 'Contenido del envase e información adicional',
 };
 
-const PASTEL_PALETTES = [
+const MONO_PALETTES = [
   {
-    bg: 'bg-sky-100 dark:bg-[#93c5fd]/15',
-    text: 'text-sky-800 dark:text-[#93c5fd]',
-    border: 'border-sky-200/80 dark:border-[#93c5fd]/25',
+    bg: 'bg-neutral-900 dark:bg-white',
+    text: 'text-white dark:text-neutral-950',
+    border: 'border-neutral-900 dark:border-white',
   },
   {
-    bg: 'bg-emerald-100 dark:bg-[#6ee7b7]/15',
-    text: 'text-emerald-800 dark:text-[#6ee7b7]',
-    border: 'border-emerald-200/80 dark:border-[#6ee7b7]/25',
+    bg: 'bg-neutral-200 dark:bg-[#1c1c1c]',
+    text: 'text-neutral-950 dark:text-neutral-100',
+    border: 'border-neutral-300 dark:border-neutral-800',
   },
   {
-    bg: 'bg-amber-100 dark:bg-[#fde68a]/15',
-    text: 'text-amber-800 dark:text-[#fde68a]',
-    border: 'border-amber-200/80 dark:border-[#fde68a]/25',
+    bg: 'bg-neutral-100 dark:bg-[#0f0f0f]',
+    text: 'text-neutral-900 dark:text-neutral-200',
+    border: 'border-neutral-200 dark:border-neutral-800',
   },
   {
-    bg: 'bg-rose-100 dark:bg-[#fda4af]/15',
-    text: 'text-rose-800 dark:text-[#fda4af]',
-    border: 'border-rose-200/80 dark:border-[#fda4af]/25',
+    bg: 'bg-neutral-800 dark:bg-neutral-200',
+    text: 'text-white dark:text-neutral-950',
+    border: 'border-neutral-800 dark:border-neutral-200',
   },
 ];
 
@@ -79,7 +79,7 @@ export function getMedMonogram(nombre: string, formaNombre?: string): MedMonogra
     hash = (hash * 31 + seedSource.charCodeAt(i)) >>> 0;
   }
 
-  const palette = PASTEL_PALETTES[hash % PASTEL_PALETTES.length];
+  const palette = MONO_PALETTES[hash % MONO_PALETTES.length];
   const formLower = (formaNombre || '').toLowerCase();
   let formShort = 'Comp.';
   if (formLower.includes('cápsula') || formLower.includes('capsula')) formShort = 'Cáps.';

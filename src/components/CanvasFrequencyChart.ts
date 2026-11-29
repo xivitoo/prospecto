@@ -8,20 +8,20 @@ interface BarBounds {
   item: LeafletFrequencyCategory;
 }
 
-const LIGHT_COLORS: Record<LeafletFrequencyCategory['id'], string> = {
-  'muy-frecuentes': '#e11d48',
-  frecuentes: '#d97706',
-  'poco-frecuentes': '#0284c7',
-  raros: '#059669',
-  'muy-raros': '#64748b',
+const LIGHT_GRAYSCALE: Record<LeafletFrequencyCategory['id'], string> = {
+  'muy-frecuentes': '#0a0a0a',
+  frecuentes: '#262626',
+  'poco-frecuentes': '#525252',
+  raros: '#737373',
+  'muy-raros': '#a3a3a3',
 };
 
-const DARK_COLORS: Record<LeafletFrequencyCategory['id'], string> = {
-  'muy-frecuentes': '#fda4af',
-  frecuentes: '#fde68a',
-  'poco-frecuentes': '#93c5fd',
-  raros: '#6ee7b7',
-  'muy-raros': '#94a3b8',
+const DARK_GRAYSCALE: Record<LeafletFrequencyCategory['id'], string> = {
+  'muy-frecuentes': '#fafafa',
+  frecuentes: '#d4d4d4',
+  'poco-frecuentes': '#a3a3a3',
+  raros: '#737373',
+  'muy-raros': '#525252',
 };
 
 export class CanvasFrequencyChart {
@@ -50,20 +50,20 @@ export class CanvasFrequencyChart {
 
     this.container.innerHTML = '';
     this.container.className =
-      'rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5 dark:border-[#343e52] dark:bg-[#242c3c]';
+      'rounded-3xl border border-neutral-200 bg-white/95 p-4 sm:p-6 dark:border-neutral-800 dark:bg-[#171717]/95';
 
     const header = document.createElement('div');
     header.className = 'mb-3 flex flex-wrap items-baseline justify-between gap-2';
     header.innerHTML = `
       <div>
-        <h3 class="text-sm font-semibold text-slate-900 dark:text-slate-100">Frecuencia de efectos adversos</h3>
-        <p class="text-xs text-slate-500 dark:text-slate-400">Toca o pasa el cursor sobre cada nivel para ver su probabilidad y ejemplos del prospecto</p>
+        <h3 class="text-sm font-semibold text-neutral-950 dark:text-neutral-100">Frecuencia de efectos adversos</h3>
+        <p class="text-xs text-neutral-500 dark:text-neutral-400">Toca o pasa el cursor sobre cada nivel para ver su probabilidad y ejemplos del prospecto</p>
       </div>
     `;
     this.container.appendChild(header);
 
     this.canvas = document.createElement('canvas');
-    this.canvas.className = 'block w-full cursor-pointer touch-manipulation';
+    this.canvas.className = 'mono-filter block w-full cursor-pointer touch-manipulation';
     this.canvas.setAttribute('role', 'img');
     this.canvas.setAttribute('aria-label', 'Gráfico de frecuencias de efectos adversos');
     this.container.appendChild(this.canvas);
@@ -71,7 +71,7 @@ export class CanvasFrequencyChart {
 
     this.tooltipEl = document.createElement('div');
     this.tooltipEl.className =
-      'mt-3 rounded-xl border border-slate-200/80 bg-slate-50 p-3 text-xs transition-colors dark:border-[#343e52] dark:bg-[#2a3346]';
+      'mt-3 rounded-2xl border border-neutral-200 bg-neutral-50 p-3.5 text-xs transition-colors dark:border-neutral-800 dark:bg-[#1c1c1c]';
     this.container.appendChild(this.tooltipEl);
 
     this.bindEvents();
@@ -127,7 +127,6 @@ export class CanvasFrequencyChart {
     const step = (now: number) => {
       const elapsed = now - start;
       const t = Math.min(1, elapsed / duration);
-      // Cubic ease-out
       this.animProgress = 1 - Math.pow(1 - t, 3);
       this.draw();
       if (t < 1) {
@@ -154,18 +153,18 @@ export class CanvasFrequencyChart {
       : 'No especificado explícitamente';
     const examplesHtml =
       cat.examples.length > 0
-        ? `<ul class="mt-2 space-y-1 text-slate-700 dark:text-slate-300">${cat.examples
+        ? `<ul class="mt-2 space-y-1 text-neutral-700 dark:text-neutral-300">${cat.examples
             .map((ex) => `<li class="flex items-start gap-1.5"><span aria-hidden="true">•</span><span>${this.escape(ex)}</span></li>`)
             .join('')}</ul>`
-        : `<p class="mt-1.5 text-slate-500 dark:text-slate-400">Consulta el texto completo inferior para ver los detalles de este apartado.</p>`;
+        : `<p class="mt-1.5 text-neutral-500 dark:text-neutral-400">Consulta el texto completo inferior para ver los detalles de este apartado.</p>`;
 
     this.tooltipEl.innerHTML = `
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="font-semibold text-slate-900 dark:text-slate-100">${this.escape(cat.label)}</span>
-        <span class="font-mono-tabular text-[11px] text-slate-600 dark:text-slate-300">${this.escape(cat.ratioLabel)}</span>
+        <span class="font-semibold text-neutral-950 dark:text-neutral-100">${this.escape(cat.label)}</span>
+        <span class="font-mono-tabular text-[11px] text-neutral-600 dark:text-neutral-300">${this.escape(cat.ratioLabel)}</span>
       </div>
-      <div class="mt-1 text-[11px] ${
-        cat.detected ? 'text-emerald-700 dark:text-[#6ee7b7]' : 'text-slate-500 dark:text-slate-400'
+      <div class="mt-1 text-[11px] font-medium ${
+        cat.detected ? 'text-neutral-950 dark:text-white' : 'text-neutral-500 dark:text-neutral-400'
       }">${statusText}</div>
       ${examplesHtml}
     `;
@@ -179,7 +178,7 @@ export class CanvasFrequencyChart {
 
   public draw(): void {
     if (!this.ctx) return;
-    const width = Math.max(260, this.container.clientWidth - 40);
+    const width = Math.max(260, this.container.clientWidth - 48);
     const rowHeight = 40;
     const height = this.categories.length * rowHeight + 8;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -222,46 +221,41 @@ export class CanvasFrequencyChart {
         item: cat,
       });
 
-      // Row active highlight background
       if (isActive) {
-        ctx.fillStyle = dark ? 'rgba(147, 197, 253, 0.08)' : 'rgba(15, 23, 42, 0.04)';
+        ctx.fillStyle = dark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(10, 10, 10, 0.05)';
         this.roundRect(ctx, 0, rowY, width, rowHeight - 4, 10);
         ctx.fill();
       }
 
-      // Label text
       ctx.font = `${isActive ? '600' : '500'} 12px "Plus Jakarta Sans", system-ui, sans-serif`;
       ctx.textBaseline = 'middle';
       ctx.textAlign = 'left';
       ctx.fillStyle = cat.detected
         ? dark
-          ? '#f1f5f9'
-          : '#0f172a'
+          ? '#fafafa'
+          : '#0a0a0a'
         : dark
-          ? '#94a3b8'
-          : '#64748b';
+          ? '#737373'
+          : '#737373';
       const labelText = width < 400 ? cat.shortLabel : cat.label;
       ctx.fillText(labelText, 8, rowY + (rowHeight - 4) / 2);
 
-      // Track background
       const barY = rowY + (rowHeight - 4 - trackH) / 2;
-      ctx.fillStyle = dark ? '#1e2432' : '#f1f5f9';
+      ctx.fillStyle = dark ? '#0f0f0f' : '#f5f5f5';
       this.roundRect(ctx, trackX, barY, trackW, trackH, 7);
       ctx.fill();
 
-      // Value bar
       const fillW = Math.max(12, trackW * cat.barRatio * this.animProgress);
-      const baseColor = dark ? DARK_COLORS[cat.id] : LIGHT_COLORS[cat.id];
-      ctx.globalAlpha = cat.detected ? (isActive ? 1 : 0.84) : 0.25;
+      const baseColor = dark ? DARK_GRAYSCALE[cat.id] : LIGHT_GRAYSCALE[cat.id];
+      ctx.globalAlpha = cat.detected ? (isActive ? 1 : 0.85) : 0.24;
       ctx.fillStyle = baseColor;
       this.roundRect(ctx, trackX, barY, fillW, trackH, 7);
       ctx.fill();
       ctx.globalAlpha = 1;
 
-      // Tabular ratio on right
       ctx.font = `500 11px "JetBrains Mono", monospace`;
       ctx.textAlign = 'right';
-      ctx.fillStyle = dark ? '#cbd5e1' : '#475569';
+      ctx.fillStyle = dark ? '#a3a3a3' : '#525252';
       ctx.fillText(ratioShortMap[cat.id], width - 8, rowY + (rowHeight - 4) / 2);
     });
   }

@@ -22,8 +22,8 @@ function buildManifest(base: string) {
     scope: base,
     display: 'standalone',
     orientation: 'portrait-primary',
-    theme_color: '#1e2432',
-    background_color: '#1e2432',
+    theme_color: '#0f0f0f',
+    background_color: '#0f0f0f',
     categories: ['medical', 'health', 'utilities'],
     icons: [
       {

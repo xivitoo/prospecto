@@ -6,8 +6,10 @@ import { QuickStartModal } from './components/QuickStartModal.ts';
 import { VoiceReaderBar } from './components/VoiceReaderBar.ts';
 import {
   BASE_URL,
+  escapeHtml,
   formatShortMedName,
   LOGO_URL,
+  SEARCH_FILTERS,
   VIEWER_TABS,
 } from './constants.ts';
 import {
@@ -110,6 +112,7 @@ class ProspectoApp {
       if (!this.isLgViewport) {
         this.setSheetHeight('mid');
       }
+      this.updatePrimarySelectorLabel();
       this.runSearch(this.state.searchQuery);
       this.syncTabsUI();
     });
@@ -169,67 +172,65 @@ class ProspectoApp {
 
   private renderBootSpinner(): void {
     this.root.innerHTML = `
-      <div class="flex min-h-dvh flex-col items-center justify-center bg-slate-50 p-6 dark:bg-[#1e2432]">
-        <div class="h-20 w-20 overflow-hidden rounded-3xl bg-black shadow-lg ring-1 ring-slate-200/80 dark:ring-[#343e52]">
-          <img src="${LOGO_URL}" alt="Prospecto" class="h-full w-full object-cover" />
+      <div class="flex h-[100dvh] w-full flex-col items-center justify-center bg-neutral-100 p-6 dark:bg-[#0f0f0f]">
+        <div class="h-20 w-20 overflow-hidden rounded-3xl bg-black shadow-lg ring-1 ring-neutral-200 dark:ring-neutral-800">
+          <img src="${LOGO_URL}" alt="Prospecto" class="mono-filter h-full w-full object-cover" />
         </div>
-        <div class="mt-6 h-7 w-7 animate-spin rounded-full border-2 border-slate-300 border-t-emerald-700 dark:border-[#343e52] dark:border-t-[#6ee7b7]" aria-label="Cargando prospecto"></div>
+        <div class="mt-6 h-7 w-7 animate-spin rounded-full border-2 border-neutral-300 border-t-neutral-950 dark:border-neutral-700 dark:border-t-white" aria-label="Cargando prospecto"></div>
       </div>
     `;
   }
 
   private mountShell(): void {
     const isDesktop = this.isLgViewport;
-    const activeVoiceState = this.state.loadedBundle;
+    const hasVoice = Boolean(this.state.loadedBundle);
 
     this.root.innerHTML = `
-      <div class="flex h-dvh w-full overflow-hidden bg-slate-50 text-slate-900 dark:bg-[#1e2432] dark:text-slate-100">
-        <!-- Panel lateral izquierdo en escritorio -->
-        <aside class="hidden h-dvh w-[400px] shrink-0 flex-col border-r border-slate-200/80 bg-white lg:flex xl:w-[440px] 2xl:w-[460px] dark:border-[#343e52] dark:bg-[#242c3c]">
-          <div class="flex items-center justify-between border-b border-slate-200/70 px-4 py-3 pt-safe-overlay dark:border-[#343e52]">
-            <div class="h-11 w-11 overflow-hidden rounded-xl bg-black ring-1 ring-slate-200/80 dark:ring-[#343e52]">
-              <img src="${LOGO_URL}" alt="Prospecto" class="h-full w-full object-cover" />
+      <div class="flex h-[100dvh] w-full overflow-hidden bg-neutral-100 text-neutral-950 dark:bg-[#0f0f0f] dark:text-neutral-100">
+        <!-- Panel lateral izquierdo fijo en escritorio -->
+        <aside class="hidden h-full shrink-0 flex-col border-r border-neutral-200 bg-white/95 lg:flex lg:w-[410px] dark:border-neutral-800 dark:bg-[#171717]/95">
+          <!-- Cabecera limpia con únicamente el logotipo cuadrado redondeado -->
+          <div class="flex items-center border-b border-neutral-200 px-4 py-3 pt-safe dark:border-neutral-800">
+            <div class="h-11 w-11 overflow-hidden rounded-xl bg-black ring-1 ring-neutral-200 dark:ring-neutral-800">
+              <img src="${LOGO_URL}" alt="Prospecto" class="mono-filter h-full w-full object-cover" />
             </div>
           </div>
 
-          <div id="desktop-panel-scroll" class="native-scroll scale-text-scope flex-1 overflow-y-auto bg-slate-50/70 p-3.5 dark:bg-[#1e2432]/50"></div>
+          <!-- Cuerpo central con scroll interno fluido y discreto -->
+          <div id="desktop-panel-scroll" class="native-scroll scale-text-scope flex-1 overflow-y-auto bg-neutral-50/70 p-3.5 dark:bg-[#0f0f0f]/40"></div>
 
-          <div id="desktop-voice-slot" class="border-t border-slate-200/70 px-3 py-2 dark:border-[#343e52] ${activeVoiceState ? '' : 'hidden'}"></div>
+          <!-- Reproductor de lectura en voz alta -->
+          <div id="desktop-voice-slot" class="border-t border-neutral-200 px-3 py-2 dark:border-neutral-800 ${hasVoice ? '' : 'hidden'}"></div>
 
-          <nav aria-label="Navegación principal" class="grid grid-cols-3 border-t border-slate-200/80 bg-white pb-safe-bar dark:border-[#343e52] dark:bg-[#242c3c]">
+          <!-- Barra inferior fija de 3 pestañas -->
+          <nav aria-label="Navegación principal" class="grid grid-cols-3 gap-1 border-t border-neutral-200 bg-white/95 p-1.5 dark:border-neutral-800 dark:bg-[#171717]/95">
             ${this.renderTabButtonsHtml('desktop')}
           </nav>
         </aside>
 
-        <!-- Área principal del visor -->
-        <div class="relative flex min-w-0 flex-1 flex-col bg-slate-50 dark:bg-[#1e2432]">
-          <!-- Barra flotante superior -->
-          <header class="z-20 border-b border-slate-200/80 bg-white/90 px-3 py-2.5 pt-safe-overlay backdrop-blur-md sm:px-5 dark:border-[#343e52] dark:bg-[#1e2432]/90">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
+        <!-- Área principal derecha a pantalla completa -->
+        <div class="relative flex h-full min-w-0 flex-1 flex-col bg-neutral-100 dark:bg-[#0f0f0f]">
+          <!-- Controles flotantes centrados arriba -->
+          <header class="pointer-events-none absolute inset-x-0 top-0 z-20 pt-safe">
+            <div class="mx-auto max-w-4xl space-y-2 px-3 sm:px-5">
+              <!-- Fila 1: selector compacto izquierda + acciones cuadradas derecha -->
+              <div class="pointer-events-auto flex items-center justify-between gap-2">
                 <button
                   type="button"
                   data-open-quickstart
                   aria-label="Abrir buscador y filtro inicial"
-                  class="flex h-10 items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50 px-3 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 active:scale-[0.98] dark:border-[#343e52] dark:bg-[#242c3c] dark:text-slate-200 dark:hover:bg-[#2a3346]"
+                  class="flex min-h-[44px] min-w-0 max-w-[65%] items-center gap-2 rounded-xl bg-white/92 px-3.5 text-xs font-semibold text-neutral-950 shadow-md ring-1 ring-black/10 backdrop-blur-md transition duration-150 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] sm:max-w-md dark:bg-[#171717]/92 dark:text-neutral-100 dark:ring-white/15 dark:hover:bg-[#1c1c1c] dark:focus-visible:ring-white"
                 >
                   <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                  <span class="whitespace-nowrap">Filtro rápido</span>
+                  <span data-primary-selector-label class="truncate">${escapeHtml(this.getPrimarySelectorText())}</span>
                 </button>
 
-                <!-- Selector grande de 1 toque en línea en xl: -->
-                <div class="hidden xl:flex items-center gap-1 rounded-xl border border-slate-200/80 bg-slate-100/80 p-1 dark:border-[#343e52] dark:bg-[#242c3c]" role="tablist" aria-label="Secciones del prospecto">
-                  ${this.renderViewerTabsHtml()}
-                </div>
-              </div>
-
-              <div class="flex items-center gap-1.5">
-                <div class="flex items-center rounded-xl border border-slate-200/80 bg-slate-50 p-0.5 dark:border-[#343e52] dark:bg-[#242c3c]">
+                <div class="flex shrink-0 items-center gap-1.5">
                   <button
                     type="button"
                     data-font-dec
                     aria-label="Reducir tamaño de texto"
-                    class="flex h-9 w-9 items-center justify-center rounded-lg text-xs font-bold text-slate-700 transition hover:bg-slate-200/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 active:scale-[0.98] dark:text-slate-200 dark:hover:bg-[#2a3346]"
+                    class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/92 text-xs font-bold text-neutral-950 shadow-md ring-1 ring-black/10 backdrop-blur-md transition duration-150 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] lg:hidden dark:bg-[#171717]/92 dark:text-neutral-100 dark:ring-white/15 dark:hover:bg-[#1c1c1c] dark:focus-visible:ring-white"
                   >
                     A−
                   </button>
@@ -237,84 +238,116 @@ class ProspectoApp {
                     type="button"
                     data-font-inc
                     aria-label="Aumentar tamaño de texto"
-                    class="flex h-9 w-9 items-center justify-center rounded-lg text-xs font-bold text-slate-700 transition hover:bg-slate-200/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 active:scale-[0.98] dark:text-slate-200 dark:hover:bg-[#2a3346]"
+                    class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/92 text-xs font-bold text-neutral-950 shadow-md ring-1 ring-black/10 backdrop-blur-md transition duration-150 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] lg:hidden dark:bg-[#171717]/92 dark:text-neutral-100 dark:ring-white/15 dark:hover:bg-[#1c1c1c] dark:focus-visible:ring-white"
                   >
                     A+
                   </button>
+                  <button
+                    type="button"
+                    data-toggle-theme
+                    aria-label="Cambiar entre modo claro y oscuro"
+                    class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/92 text-neutral-950 shadow-md ring-1 ring-black/10 backdrop-blur-md transition duration-150 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] dark:bg-[#171717]/92 dark:text-neutral-100 dark:ring-white/15 dark:hover:bg-[#1c1c1c] dark:focus-visible:ring-white"
+                  >
+                    ${this.renderThemeIconHtml()}
+                  </button>
+                  <div id="pwa-install-slot"></div>
                 </div>
-
-                <button
-                  type="button"
-                  data-toggle-theme
-                  aria-label="Cambiar entre modo claro y oscuro"
-                  class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50 text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 active:scale-[0.98] dark:border-[#343e52] dark:bg-[#242c3c] dark:text-slate-200 dark:hover:bg-[#2a3346]"
-                >
-                  ${this.renderThemeIconHtml()}
-                </button>
-
-                <div id="pwa-install-slot"></div>
               </div>
-            </div>
 
-            <!-- Selector de 1 toque justo debajo en móvil/tablet (< xl) -->
-            <div class="mt-2 grid grid-cols-4 gap-1 rounded-xl border border-slate-200/80 bg-slate-100/80 p-1 xl:hidden dark:border-[#343e52] dark:bg-[#242c3c]" role="tablist" aria-label="Secciones del prospecto">
-              ${this.renderViewerTabsHtml()}
-            </div>
+              <!-- Fila 2: selector segmentado rápido en una sola fila -->
+              <div
+                class="pointer-events-auto grid grid-cols-4 gap-1 rounded-2xl bg-white/92 p-1 shadow-md ring-1 ring-black/10 backdrop-blur-md dark:bg-[#171717]/92 dark:ring-white/15"
+                role="tablist"
+                aria-label="Secciones del prospecto"
+              >
+                ${this.renderViewerTabsHtml()}
+              </div>
 
-            <!-- Línea discreta de estado (sin mencionar la palabra prohibida) -->
-            <div class="scale-text-scope mt-2 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-              <span data-status-line>${this.getStatusLineText()}</span>
-              <span class="font-mono-tabular hidden sm:inline" data-font-readout>${this.state.fontSize}px</span>
+              <!-- Indicador discreto de estado Online / Offline -->
+              <div class="flex items-center justify-between px-1 text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
+                <span data-status-line>${this.getStatusLineText()}</span>
+                <span class="font-mono-tabular hidden sm:inline" data-font-readout>${this.state.fontSize}px</span>
+              </div>
             </div>
           </header>
 
-          <!-- Visor legible del prospecto -->
+          <!-- Contenedor desplazable del prospecto -->
           <main
             id="leaflet-scroll-container"
-            class="native-scroll scale-text-scope flex-1 overflow-y-auto px-3.5 py-5 pb-36 sm:px-6 lg:px-8 lg:pb-10"
+            class="native-scroll scale-text-scope h-full w-full overflow-y-auto px-3.5 pt-36 pb-40 sm:px-6 lg:px-8 lg:pb-20"
           ></main>
 
-          <!-- Minicontrol de voz en móvil -->
-          <div id="mobile-voice-slot" class="pointer-events-auto fixed bottom-[64px] left-2 right-2 z-20 lg:hidden ${activeVoiceState ? '' : 'hidden'}"></div>
+          <!-- Controles secundarios flotantes en la esquina inferior derecha (escritorio) -->
+          <div class="hidden lg:flex absolute bottom-5 right-5 z-20 items-center gap-1.5">
+            <button
+              type="button"
+              data-font-dec
+              aria-label="Reducir tamaño de texto"
+              class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/92 text-xs font-bold text-neutral-950 shadow-md ring-1 ring-black/10 backdrop-blur-md transition duration-150 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] dark:bg-[#171717]/92 dark:text-neutral-100 dark:ring-white/15 dark:hover:bg-[#1c1c1c] dark:focus-visible:ring-white"
+            >
+              A−
+            </button>
+            <button
+              type="button"
+              data-font-inc
+              aria-label="Aumentar tamaño de texto"
+              class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/92 text-xs font-bold text-neutral-950 shadow-md ring-1 ring-black/10 backdrop-blur-md transition duration-150 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] dark:bg-[#171717]/92 dark:text-neutral-100 dark:ring-white/15 dark:hover:bg-[#1c1c1c] dark:focus-visible:ring-white"
+            >
+              A+
+            </button>
+            <button
+              type="button"
+              data-scroll-top
+              aria-label="Volver arriba"
+              class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/92 text-neutral-950 shadow-md ring-1 ring-black/10 backdrop-blur-md transition duration-150 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] dark:bg-[#171717]/92 dark:text-neutral-100 dark:ring-white/15 dark:hover:bg-[#1c1c1c] dark:focus-visible:ring-white"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+            </button>
+          </div>
+
+          <!-- Minicontrol de voz en móvil sobre la hoja colapsada -->
+          <div id="mobile-voice-slot" class="pointer-events-auto fixed inset-x-3 bottom-[calc(126px+env(safe-area-inset-bottom,0px))] z-20 lg:hidden ${hasVoice && this.state.sheetHeight === 'min' ? '' : 'hidden'}"></div>
         </div>
 
         <!-- Hoja inferior deslizable móvil (< lg) -->
         <section
           id="mobile-bottom-sheet"
           aria-label="Panel de búsqueda y botiquín"
-          class="fixed left-0 right-0 bottom-[60px] z-30 flex flex-col rounded-t-3xl border-t border-slate-200/90 bg-slate-50 shadow-2xl transition-[height] duration-200 ease-out lg:hidden dark:border-[#343e52] dark:bg-[#242c3c]"
-          style="height: ${this.getSheetCssHeight()};"
+          class="fixed inset-x-0 bottom-[calc(64px+env(safe-area-inset-bottom,0px))] z-30 flex flex-col rounded-t-3xl border-t border-neutral-200 bg-white/95 shadow-2xl backdrop-blur-xl lg:hidden dark:border-neutral-800 dark:bg-[#171717]/95"
+          style="height: 80dvh; transform: ${this.getSheetTransformCss()}; transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);"
         >
           <div
             id="sheet-drag-handle"
-            class="flex shrink-0 cursor-grab touch-none items-center justify-between px-4 py-2.5 active:cursor-grabbing"
+            class="flex shrink-0 cursor-grab touch-none flex-col items-center px-4 pt-2 pb-1.5 active:cursor-grabbing"
           >
-            <div class="flex items-center gap-2">
-              <div class="h-8 w-8 overflow-hidden rounded-lg bg-black ring-1 ring-slate-200/60 dark:ring-[#343e52]">
-                <img src="${LOGO_URL}" alt="Prospecto" class="h-full w-full object-cover" />
+            <div class="h-1.5 w-11 rounded-full bg-neutral-300 dark:bg-neutral-700"></div>
+            <div class="mt-1.5 flex w-full items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-neutral-950 dark:text-neutral-100" data-sheet-title>${this.getSheetTitle()}</span>
+              <div class="flex items-center gap-2">
+                <span class="font-mono-tabular text-xs font-medium text-neutral-500 dark:text-neutral-400" data-sheet-meta>${this.getSheetMetaText()}</span>
+                <button
+                  type="button"
+                  data-sheet-toggle
+                  aria-label="Cambiar altura del panel"
+                  class="flex h-8 w-8 items-center justify-center rounded-lg text-neutral-600 transition duration-150 hover:bg-neutral-100 active:scale-[0.98] dark:text-neutral-300 dark:hover:bg-[#1c1c1c]"
+                >
+                  <svg id="sheet-chevron" class="h-4 w-4 transition-transform duration-150 ${this.state.sheetHeight === 'min' ? 'rotate-180' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
               </div>
-              <span class="text-xs font-semibold text-slate-700 dark:text-slate-200" data-sheet-title>${this.getSheetTitle()}</span>
             </div>
-
-            <div class="h-1.5 w-10 rounded-full bg-slate-300 dark:bg-[#343e52]"></div>
-
-            <button
-              type="button"
-              data-sheet-toggle
-              aria-label="Cambiar altura del panel"
-              class="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-white text-slate-600 transition hover:bg-slate-100 active:scale-[0.98] dark:border-[#343e52] dark:bg-[#2a3346] dark:text-slate-200"
-            >
-              <svg id="sheet-chevron" class="h-4 w-4 transition-transform ${this.state.sheetHeight === 'min' ? 'rotate-180' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
           </div>
 
-          <div id="mobile-panel-scroll" class="native-scroll scale-text-scope flex-1 overflow-y-auto px-3 pb-4"></div>
+          <div
+            id="mobile-panel-scroll"
+            class="native-scroll scale-text-scope flex-1 overflow-y-auto px-3 pt-1"
+            style="padding-bottom: ${this.getMobileScrollPaddingBottom()};"
+          ></div>
         </section>
 
-        <!-- Barra inferior fija de 3 pestañas nativas en móvil -->
+        <!-- Barra inferior fija móvil (64px + safe-area) -->
         <nav
           aria-label="Navegación móvil"
-          class="fixed bottom-0 left-0 right-0 z-40 grid h-[60px] grid-cols-3 border-t border-slate-200/90 bg-white/95 pb-safe-bar backdrop-blur-md lg:hidden dark:border-[#343e52] dark:bg-[#242c3c]/95"
+          class="fixed inset-x-0 bottom-0 z-40 grid h-[calc(64px+env(safe-area-inset-bottom,0px))] pb-safe grid-cols-3 gap-1 border-t border-neutral-200 bg-white/95 px-1.5 pt-1 backdrop-blur-xl lg:hidden dark:border-neutral-800 dark:bg-[#171717]/95"
         >
           ${this.renderTabButtonsHtml('mobile')}
         </nav>
@@ -337,6 +370,7 @@ class ProspectoApp {
         this.state.searchFilter = f;
         saveInitialFilter(f);
         setQuickStarted(f);
+        this.updatePrimarySelectorLabel();
         this.runSearch(this.state.searchQuery);
       },
       onSelectMed: (nreg: string) => {
@@ -395,7 +429,7 @@ class ProspectoApp {
 
   private renderThemeIconHtml(): string {
     if (this.state.theme === 'dark') {
-      return `<svg class="h-4 w-4 text-[#fde68a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
+      return `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
     }
     return `<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
   }
@@ -403,24 +437,16 @@ class ProspectoApp {
   private renderViewerTabsHtml(): string {
     return VIEWER_TABS.map((t) => {
       const active = this.state.viewerTab === t.id;
-      const activeTone =
-        t.id === 'como-tomar'
-          ? 'bg-white text-emerald-800 shadow-sm dark:bg-[#2a3346] dark:text-[#6ee7b7]'
-          : t.id === 'efectos'
-            ? 'bg-white text-rose-800 shadow-sm dark:bg-[#2a3346] dark:text-[#fda4af]'
-            : t.id === 'avisos'
-              ? 'bg-white text-amber-800 shadow-sm dark:bg-[#2a3346] dark:text-[#fde68a]'
-              : 'bg-white text-sky-800 shadow-sm dark:bg-[#2a3346] dark:text-[#93c5fd]';
       return `
         <button
           type="button"
           role="tab"
           aria-selected="${active}"
           data-viewer-tab="${t.id}"
-          class="flex h-9 items-center justify-center whitespace-nowrap rounded-lg px-2.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 active:scale-[0.98] ${
+          class="flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl px-2 text-xs font-semibold transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] dark:focus-visible:ring-white ${
             active
-              ? activeTone
-              : 'text-slate-600 hover:bg-white/60 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-[#2a3346]/60 dark:hover:text-slate-100'
+              ? 'bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200'
+              : 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-[#1c1c1c] dark:hover:text-neutral-100'
           }"
         >
           ${t.label}
@@ -439,7 +465,7 @@ class ProspectoApp {
       {
         id: 'frequent',
         label: 'Frecuentes',
-        icon: '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>',
+        icon: '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
       },
       {
         id: 'cabinet',
@@ -456,18 +482,31 @@ class ProspectoApp {
           type="button"
           data-panel-tab="${t.id}"
           data-tab-platform="${platform}"
-          class="flex min-h-[44px] flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 active:scale-[0.98] ${
+          class="flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[11px] font-semibold leading-none transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] dark:focus-visible:ring-white ${
             active
-              ? 'text-emerald-700 dark:text-[#6ee7b7]'
-              : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+              ? 'bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200'
+              : 'text-neutral-500 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-[#1c1c1c] dark:hover:text-neutral-100'
           }"
         >
           ${t.icon}
-          <span>${t.label}</span>
+          <span class="truncate">${t.label}</span>
         </button>
       `;
       })
       .join('');
+  }
+
+  private getPrimarySelectorText(): string {
+    if (this.state.loadedBundle) {
+      return formatShortMedName(this.state.loadedBundle.detail.nombre);
+    }
+    const filterObj = SEARCH_FILTERS.find((f) => f.id === this.state.searchFilter);
+    return filterObj ? `Filtro: ${filterObj.label}` : 'Buscar medicamento';
+  }
+
+  private updatePrimarySelectorLabel(): void {
+    const el = document.querySelector('[data-primary-selector-label]');
+    if (el) el.textContent = this.getPrimarySelectorText();
   }
 
   private getStatusLineText(): string {
@@ -478,58 +517,178 @@ class ProspectoApp {
   }
 
   private getSheetTitle(): string {
-    if (this.state.panelTab === 'frequent') return 'Medicamentos frecuentes';
-    if (this.state.panelTab === 'cabinet') return 'Botiquín guardado';
-    return 'Buscar medicamento';
+    if (this.state.panelTab === 'frequent') return 'Frecuentes';
+    if (this.state.panelTab === 'cabinet') return 'Botiquín';
+    return 'Buscar';
   }
 
-  private getSheetCssHeight(): string {
-    if (this.state.sheetHeight === 'min') return '54px';
-    if (this.state.sheetHeight === 'full') return '82dvh';
-    return '52dvh';
+  private getSheetMetaText(): string {
+    if (this.state.panelTab === 'frequent') {
+      return `${this.state.commonMeds.length}`;
+    }
+    if (this.state.panelTab === 'cabinet') {
+      return `${getCabinetItems().length}`;
+    }
+    return this.state.searching ? '…' : `${this.state.searchResults.length}`;
+  }
+
+  private getSheetTransformCss(): string {
+    if (this.state.sheetHeight === 'min') return 'translateY(calc(80dvh - 56px))';
+    if (this.state.sheetHeight === 'full') return 'translateY(0px)';
+    return 'translateY(32dvh)';
+  }
+
+  private getMobileScrollPaddingBottom(): string {
+    if (this.state.sheetHeight === 'mid') return 'calc(32dvh + 1.5rem)';
+    return '1.25rem';
   }
 
   private setSheetHeight(height: SheetHeight): void {
     this.state.sheetHeight = height;
     const sheet = document.getElementById('mobile-bottom-sheet');
     const chevron = document.getElementById('sheet-chevron');
+    const scrollEl = document.getElementById('mobile-panel-scroll');
+    const mobileVoice = document.getElementById('mobile-voice-slot');
+
     if (sheet) {
-      sheet.style.height = this.getSheetCssHeight();
+      sheet.style.transform = this.getSheetTransformCss();
+    }
+    if (scrollEl) {
+      scrollEl.style.paddingBottom = this.getMobileScrollPaddingBottom();
     }
     if (chevron) {
       chevron.classList.toggle('rotate-180', height === 'min');
     }
+    if (mobileVoice) {
+      const hasVoice = Boolean(this.state.loadedBundle && this.state.loadedBundle.parsed.speakableSections.length > 0);
+      mobileVoice.classList.toggle('hidden', !hasVoice || height !== 'min');
+    }
   }
 
   private bindShellEvents(): void {
-    document.querySelector('[data-open-quickstart]')?.addEventListener('click', () => {
-      this.quickStartModal.open(this.state.searchFilter);
+    document.querySelectorAll('[data-open-quickstart]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.quickStartModal.open(this.state.searchFilter);
+      });
     });
 
-    document.querySelector('[data-font-dec]')?.addEventListener('click', () => {
-      this.state.fontSize = Math.max(14, this.state.fontSize - 1);
-      saveFontSize(this.state.fontSize);
-      const readout = document.querySelector('[data-font-readout]');
-      if (readout) readout.textContent = `${this.state.fontSize}px`;
+    document.querySelectorAll('[data-font-dec]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.state.fontSize = Math.max(14, this.state.fontSize - 1);
+        saveFontSize(this.state.fontSize);
+        const readout = document.querySelector('[data-font-readout]');
+        if (readout) readout.textContent = `${this.state.fontSize}px`;
+      });
     });
 
-    document.querySelector('[data-font-inc]')?.addEventListener('click', () => {
-      this.state.fontSize = Math.min(24, this.state.fontSize + 1);
-      saveFontSize(this.state.fontSize);
-      const readout = document.querySelector('[data-font-readout]');
-      if (readout) readout.textContent = `${this.state.fontSize}px`;
+    document.querySelectorAll('[data-font-inc]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.state.fontSize = Math.min(24, this.state.fontSize + 1);
+        saveFontSize(this.state.fontSize);
+        const readout = document.querySelector('[data-font-readout]');
+        if (readout) readout.textContent = `${this.state.fontSize}px`;
+      });
     });
 
-    document.querySelector('[data-toggle-theme]')?.addEventListener('click', () => {
-      this.state.theme = this.state.theme === 'dark' ? 'light' : 'dark';
-      saveTheme(this.state.theme);
-      const btn = document.querySelector('[data-toggle-theme]');
-      if (btn) btn.innerHTML = this.renderThemeIconHtml();
-      this.viewer?.redrawChartTheme();
-      this.voiceDesktop?.render();
-      this.voiceMobile?.render();
+    document.querySelectorAll('[data-scroll-top]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('leaflet-scroll-container')?.scrollTo({ top: 0, behavior: 'smooth' });
+      });
     });
 
+    document.querySelectorAll('[data-toggle-theme]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.state.theme = this.state.theme === 'dark' ? 'light' : 'dark';
+        saveTheme(this.state.theme);
+        btn.innerHTML = this.renderThemeIconHtml();
+        this.viewer?.redrawChartTheme();
+        this.voiceDesktop?.render();
+        this.voiceMobile?.render();
+      });
+    });
+
+    this.bindViewerTabButtons();
+    this.bindPanelTabButtons();
+
+    // Auto-collapse mobile sheet to min when interacting/scrolling inside the leaflet viewer
+    const leafletScroll = document.getElementById('leaflet-scroll-container');
+    leafletScroll?.addEventListener('pointerdown', () => {
+      if (!this.isLgViewport && this.state.loadedBundle && this.state.sheetHeight !== 'min') {
+        this.setSheetHeight('min');
+      }
+    });
+    leafletScroll?.addEventListener('scroll', () => {
+      if (!this.isLgViewport && this.state.loadedBundle && this.state.sheetHeight !== 'min') {
+        this.setSheetHeight('min');
+      }
+    });
+
+    // Mobile sheet chevron & touch drag using translateY transform
+    document.querySelector('[data-sheet-toggle]')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const next: SheetHeight =
+        this.state.sheetHeight === 'min'
+          ? 'mid'
+          : this.state.sheetHeight === 'mid'
+            ? 'full'
+            : 'min';
+      this.setSheetHeight(next);
+    });
+
+    const handle = document.getElementById('sheet-drag-handle');
+    const sheet = document.getElementById('mobile-bottom-sheet');
+    if (handle && sheet) {
+      let startY = 0;
+      let startTranslate = 0;
+      let dragging = false;
+
+      const getCurrentTranslateY = (): number => {
+        const computed = window.getComputedStyle(sheet).transform;
+        if (computed && computed !== 'none') {
+          const matrix = new DOMMatrixReadOnly(computed);
+          return matrix.m42;
+        }
+        return 0;
+      };
+
+      handle.addEventListener('pointerdown', (e) => {
+        if ((e.target as HTMLElement).closest('button')) return;
+        dragging = true;
+        startY = e.clientY;
+        startTranslate = getCurrentTranslateY();
+        sheet.style.transition = 'none';
+        handle.setPointerCapture(e.pointerId);
+      });
+
+      handle.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const delta = e.clientY - startY;
+        const maxTranslate = Math.max(80, sheet.getBoundingClientRect().height - 56);
+        const clamped = Math.max(0, Math.min(maxTranslate, startTranslate + delta));
+        sheet.style.transform = `translateY(${clamped}px)`;
+      });
+
+      const finishDrag = (e: PointerEvent) => {
+        if (!dragging) return;
+        dragging = false;
+        sheet.style.transition = 'transform 240ms cubic-bezier(0.16, 1, 0.3, 1)';
+        if (handle.hasPointerCapture(e.pointerId)) {
+          handle.releasePointerCapture(e.pointerId);
+        }
+        const currentTranslate = getCurrentTranslateY();
+        const sheetH = sheet.getBoundingClientRect().height || window.innerHeight * 0.8;
+        const ratio = currentTranslate / sheetH;
+        if (ratio < 0.22) this.setSheetHeight('full');
+        else if (ratio > 0.65) this.setSheetHeight('min');
+        else this.setSheetHeight('mid');
+      };
+
+      handle.addEventListener('pointerup', finishDrag);
+      handle.addEventListener('pointercancel', finishDrag);
+    }
+  }
+
+  private bindViewerTabButtons(): void {
     document.querySelectorAll<HTMLButtonElement>('[data-viewer-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const tab = (btn.dataset.viewerTab || 'resumen') as ViewerSectionTab;
@@ -538,7 +697,6 @@ class ProspectoApp {
         this.viewer?.setActiveTab(tab);
         document.getElementById('leaflet-scroll-container')?.scrollTo({ top: 0, behavior: 'smooth' });
 
-        // Sync voice reader section jump gently
         const sectionMap: Record<ViewerSectionTab, string> = {
           resumen: '1',
           'como-tomar': '3',
@@ -549,7 +707,9 @@ class ProspectoApp {
         this.voiceMobile?.jumpToSectionId(sectionMap[tab]);
       });
     });
+  }
 
+  private bindPanelTabButtons(): void {
     document.querySelectorAll<HTMLButtonElement>('[data-panel-tab]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const tab = (btn.dataset.panelTab || 'search') as PanelTab;
@@ -566,73 +726,6 @@ class ProspectoApp {
         this.syncAllPanels();
       });
     });
-
-    // Auto-collapse mobile sheet to min when interacting/scrolling inside the leaflet viewer
-    const leafletScroll = document.getElementById('leaflet-scroll-container');
-    leafletScroll?.addEventListener('pointerdown', () => {
-      if (!this.isLgViewport && this.state.loadedBundle && this.state.sheetHeight !== 'min') {
-        this.setSheetHeight('min');
-      }
-    });
-    leafletScroll?.addEventListener('scroll', () => {
-      if (!this.isLgViewport && this.state.loadedBundle && this.state.sheetHeight !== 'min') {
-        this.setSheetHeight('min');
-      }
-    });
-
-    // Mobile sheet chevron & touch drag
-    document.querySelector('[data-sheet-toggle]')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const next: SheetHeight =
-        this.state.sheetHeight === 'min'
-          ? 'mid'
-          : this.state.sheetHeight === 'mid'
-            ? 'full'
-            : 'min';
-      this.setSheetHeight(next);
-    });
-
-    const handle = document.getElementById('sheet-drag-handle');
-    const sheet = document.getElementById('mobile-bottom-sheet');
-    if (handle && sheet) {
-      let startY = 0;
-      let startHeight = 0;
-      let dragging = false;
-
-      handle.addEventListener('pointerdown', (e) => {
-        if ((e.target as HTMLElement).closest('button')) return;
-        dragging = true;
-        startY = e.clientY;
-        startHeight = sheet.getBoundingClientRect().height;
-        sheet.style.transition = 'none';
-        handle.setPointerCapture(e.pointerId);
-      });
-
-      handle.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
-        const delta = startY - e.clientY;
-        const maxH = window.innerHeight * 0.85;
-        const clamped = Math.max(54, Math.min(maxH, startHeight + delta));
-        sheet.style.height = `${clamped}px`;
-      });
-
-      const finishDrag = (e: PointerEvent) => {
-        if (!dragging) return;
-        dragging = false;
-        sheet.style.transition = '';
-        if (handle.hasPointerCapture(e.pointerId)) {
-          handle.releasePointerCapture(e.pointerId);
-        }
-        const currentH = sheet.getBoundingClientRect().height;
-        const ratio = currentH / window.innerHeight;
-        if (ratio < 0.22) this.setSheetHeight('min');
-        else if (ratio > 0.67) this.setSheetHeight('full');
-        else this.setSheetHeight('mid');
-      };
-
-      handle.addEventListener('pointerup', finishDrag);
-      handle.addEventListener('pointercancel', finishDrag);
-    }
   }
 
   private bindGlobalListeners(): void {
@@ -663,15 +756,7 @@ class ProspectoApp {
     document.querySelectorAll('[role="tablist"]').forEach((list) => {
       list.innerHTML = this.renderViewerTabsHtml();
     });
-    document.querySelectorAll<HTMLButtonElement>('[data-viewer-tab]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const tab = (btn.dataset.viewerTab || 'resumen') as ViewerSectionTab;
-        this.state.viewerTab = tab;
-        this.syncViewerTabsUI();
-        this.viewer?.setActiveTab(tab);
-        document.getElementById('leaflet-scroll-container')?.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    });
+    this.bindViewerTabButtons();
   }
 
   private syncTabsUI(): void {
@@ -682,23 +767,10 @@ class ProspectoApp {
 
     const sheetTitle = document.querySelector('[data-sheet-title]');
     if (sheetTitle) sheetTitle.textContent = this.getSheetTitle();
+    const sheetMeta = document.querySelector('[data-sheet-meta]');
+    if (sheetMeta) sheetMeta.textContent = this.getSheetMetaText();
 
-    document.querySelectorAll<HTMLButtonElement>('[data-panel-tab]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const tab = (btn.dataset.panelTab || 'search') as PanelTab;
-        const wasSame = this.state.panelTab === tab;
-        this.state.panelTab = tab;
-        if (!this.isLgViewport) {
-          if (wasSame && this.state.sheetHeight !== 'min') {
-            this.setSheetHeight('min');
-          } else if (this.state.sheetHeight === 'min') {
-            this.setSheetHeight('mid');
-          }
-        }
-        this.syncTabsUI();
-        this.syncAllPanels();
-      });
-    });
+    this.bindPanelTabButtons();
   }
 
   private syncAllPanels(): void {
@@ -716,6 +788,9 @@ class ProspectoApp {
     };
     this.panelDesktop?.render(panelState);
     this.panelMobile?.render(panelState);
+
+    const sheetMeta = document.querySelector('[data-sheet-meta]');
+    if (sheetMeta) sheetMeta.textContent = this.getSheetMetaText();
   }
 
   private async runSearch(query: string): Promise<void> {
@@ -775,6 +850,7 @@ class ProspectoApp {
     }
     await this.loadMedicine(nregistro, false);
     this.updateStatusLine();
+    this.updatePrimarySelectorLabel();
     this.syncAllPanels();
 
     if (this.state.loadedBundle) {
@@ -787,6 +863,7 @@ class ProspectoApp {
   private renderLoadedMedicine(): void {
     const bundle = this.state.loadedBundle;
     if (!bundle) return;
+    this.updatePrimarySelectorLabel();
     const saved = isInCabinet(bundle.detail.nregistro);
     this.viewer?.setState(bundle, this.state.viewerTab, saved);
     this.voiceDesktop?.setMedicine(
@@ -798,14 +875,11 @@ class ProspectoApp {
       bundle.parsed.speakableSections,
     );
 
-    document.getElementById('desktop-voice-slot')?.classList.toggle(
-      'hidden',
-      bundle.parsed.speakableSections.length === 0,
-    );
-    document.getElementById('mobile-voice-slot')?.classList.toggle(
-      'hidden',
-      bundle.parsed.speakableSections.length === 0,
-    );
+    const hasSpeakable = bundle.parsed.speakableSections.length > 0;
+    document.getElementById('desktop-voice-slot')?.classList.toggle('hidden', !hasSpeakable);
+    document
+      .getElementById('mobile-voice-slot')
+      ?.classList.toggle('hidden', !hasSpeakable || this.state.sheetHeight !== 'min');
   }
 
   private openOfflineBackupView(): void {

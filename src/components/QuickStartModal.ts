@@ -13,26 +13,26 @@ export class QuickStartModal {
     this.close();
     const wrapper = document.createElement('div');
     wrapper.className =
-      'fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm';
+      'fixed inset-0 z-50 flex items-center justify-center bg-neutral-50/98 p-4 backdrop-blur-md dark:bg-[#0f0f0f]/98';
 
     wrapper.innerHTML = `
-      <div class="scale-text-scope w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-6 shadow-2xl dark:border-[#343e52] dark:bg-[#242c3c]" role="dialog" aria-modal="true" aria-label="Selector rápido de medicamentos">
+      <div class="scale-text-scope w-full max-w-lg rounded-3xl border border-neutral-200 bg-white/95 p-6 shadow-2xl dark:border-neutral-800 dark:bg-[#171717]/95" role="dialog" aria-modal="true" aria-label="Selector rápido de medicamentos">
         <div class="flex items-center justify-between gap-3">
-          <div class="h-12 w-12 overflow-hidden rounded-2xl bg-black ring-1 ring-slate-200/60 dark:ring-[#343e52]">
-            <img src="${LOGO_URL}" alt="Prospecto" class="h-full w-full object-cover" />
+          <div class="h-11 w-11 overflow-hidden rounded-xl bg-black ring-1 ring-neutral-200 dark:ring-neutral-800">
+            <img src="${LOGO_URL}" alt="Prospecto" class="mono-filter h-full w-full object-cover" />
           </div>
           <button
             type="button"
             data-qs-close
             aria-label="Cerrar selector inicial"
-            class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50 text-slate-600 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 active:scale-[0.98] dark:border-[#343e52] dark:bg-[#2a3346] dark:text-slate-300 dark:hover:bg-[#343e52]"
+            class="flex h-11 w-11 items-center justify-center rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-700 transition duration-150 hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] dark:border-neutral-800 dark:bg-[#1c1c1c] dark:text-neutral-200 dark:hover:bg-neutral-800 dark:focus-visible:ring-white"
           >
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
 
         <form data-qs-form class="mt-5">
-          <label for="qs-input" class="block text-sm font-semibold text-slate-900 dark:text-slate-100">
+          <label for="qs-input" class="block text-sm font-semibold text-neutral-950 dark:text-neutral-100">
             Buscar medicamento o Código Nacional
           </label>
           <div class="mt-2 flex gap-2">
@@ -40,11 +40,11 @@ export class QuickStartModal {
               id="qs-input"
               type="search"
               placeholder="Ej. ibuprofeno, paracetamol, 650432"
-              class="h-11 min-w-0 flex-1 rounded-xl border border-slate-200/80 bg-slate-50 px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 dark:border-[#343e52] dark:bg-[#1e2432] dark:text-slate-100 dark:placeholder:text-slate-500"
+              class="min-h-[46px] min-w-0 flex-1 rounded-xl border border-neutral-200 bg-neutral-50 px-3.5 text-sm text-neutral-950 placeholder:text-neutral-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 dark:border-neutral-800 dark:bg-[#0f0f0f] dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus-visible:ring-white"
             />
             <button
               type="submit"
-              class="h-11 shrink-0 rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 active:scale-[0.98] dark:bg-[#6ee7b7]/20 dark:text-[#6ee7b7] dark:hover:bg-[#6ee7b7]/30"
+              class="min-h-[46px] shrink-0 rounded-xl bg-neutral-900 px-4 text-sm font-semibold text-white transition duration-150 hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200 dark:focus-visible:ring-white"
             >
               Buscar
             </button>
@@ -52,17 +52,17 @@ export class QuickStartModal {
         </form>
 
         <div class="mt-5">
-          <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Filtro de catálogo</div>
-          <div class="mt-2 grid grid-cols-2 gap-2">
+          <div class="text-xs font-medium text-neutral-500 dark:text-neutral-400">Filtro de catálogo</div>
+          <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
             ${SEARCH_FILTERS.map(
               (f) => `
               <button
                 type="button"
                 data-qs-filter="${f.id}"
-                class="flex h-11 items-center justify-center rounded-xl border px-3 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 active:scale-[0.98] ${
+                class="flex min-h-[44px] items-center justify-center rounded-xl border px-3 text-sm font-semibold transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] dark:focus-visible:ring-white ${
                   f.id === currentFilter
-                    ? 'border-emerald-700/30 bg-emerald-50 text-emerald-800 dark:border-[#6ee7b7]/40 dark:bg-[#6ee7b7]/15 dark:text-[#6ee7b7]'
-                    : 'border-slate-200/80 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-[#343e52] dark:bg-[#2a3346] dark:text-slate-200 dark:hover:bg-[#343e52]'
+                    ? 'border-neutral-900 bg-neutral-900 text-white hover:bg-neutral-800 dark:border-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200'
+                    : 'border-neutral-200 bg-neutral-50 text-neutral-800 hover:bg-neutral-100 dark:border-neutral-800 dark:bg-[#1c1c1c] dark:text-neutral-200 dark:hover:bg-neutral-800'
                 }"
               >
                 ${f.label}

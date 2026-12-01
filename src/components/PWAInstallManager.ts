@@ -98,7 +98,7 @@ export class PWAInstallManager {
       <div class="scale-text-scope w-full max-w-sm rounded-3xl border border-neutral-200 bg-white p-6 shadow-2xl dark:border-neutral-800 dark:bg-[#171717]" role="dialog" aria-modal="true" aria-labelledby="ios-install-title">
         <div class="mb-4 flex items-center justify-between">
           <div class="h-11 w-11 overflow-hidden rounded-xl bg-black ring-1 ring-neutral-200 dark:ring-neutral-800">
-            <img src="${LOGO_URL}" alt="Prospecto" class="mono-filter h-full w-full object-cover" />
+            <img src="${LOGO_URL}" alt="Prospecto by XivIoT" class="mono-filter h-full w-full object-cover" />
           </div>
           <button
             type="button"
@@ -109,7 +109,7 @@ export class PWAInstallManager {
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
-        <h3 id="ios-install-title" class="text-base font-bold text-neutral-950 dark:text-neutral-100">Instalar Prospecto en iPhone o iPad</h3>
+        <h3 id="ios-install-title" class="text-base font-bold text-neutral-950 dark:text-neutral-100">Instalar Prospecto by XivIoT en iPhone o iPad</h3>
         <ol class="mt-3 space-y-2.5 text-sm text-neutral-600 dark:text-neutral-300">
           <li>1. Pulsa el botón <strong>Compartir</strong> en la barra inferior de Safari.</li>
           <li>2. Desliza hacia abajo y elige <strong>Añadir a pantalla de inicio</strong>.</li>

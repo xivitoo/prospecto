@@ -3,42 +3,59 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Prospecto — Prospectos oficiales de medicamentos en lectura clara</title>
+    <title>Prospecto by XivIoT — Prospectos oficiales de medicamentos</title>
     <meta
       name="description"
-      content="Consulta los prospectos oficiales de CIMA AEMPS en lectura clara y comprensible: para qué sirve, cómo tomarlo, efectos secundarios y botiquín offline."
+      content="Consulta los prospectos oficiales de medicamentos (CIMA AEMPS) en lectura clara con Prospecto by XivIoT: dosis, avisos, efectos y botiquín offline."
     />
+    <meta
+      name="keywords"
+      content="Prospecto by XivIoT, prospecto medicamento, prospectos oficiales, CIMA AEMPS, cómo tomar medicamento, efectos adversos, código nacional, botiquín offline, XivIoT"
+    />
+    <meta name="application-name" content="Prospecto by XivIoT" />
+    <meta name="author" content="XivIoT" />
+    <meta name="creator" content="XivIoT" />
+    <meta name="publisher" content="XivIoT" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f5f5f5" media="(prefers-color-scheme: light)" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Prospecto" />
+    <meta name="apple-mobile-web-app-title" content="Prospecto by XivIoT" />
 
     <link rel="canonical" href="__CANONICAL_URL__" />
     <link rel="alternate" hreflang="es" href="__CANONICAL_URL__" />
+    <link rel="alternate" hreflang="es-ES" href="__CANONICAL_URL__" />
     <link rel="alternate" hreflang="x-default" href="__CANONICAL_URL__" />
 
     <!-- OpenGraph -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
-    <meta property="og:site_name" content="Prospecto" />
+    <meta property="og:site_name" content="Prospecto by XivIoT" />
     <meta property="og:url" content="__CANONICAL_URL__" />
-    <meta property="og:title" content="Prospecto — Prospectos oficiales de medicamentos en lectura clara" />
+    <meta property="og:title" content="Prospecto by XivIoT — Prospectos oficiales de medicamentos" />
     <meta
       property="og:description"
-      content="Consulta los prospectos oficiales de CIMA AEMPS en lectura clara y comprensible: para qué sirve, cómo tomarlo, efectos secundarios y botiquín offline."
+      content="Consulta los prospectos oficiales de medicamentos (CIMA AEMPS) en lectura clara con Prospecto by XivIoT: dosis, avisos, efectos y botiquín offline."
     />
     <meta property="og:image" content="__CANONICAL_URL__pwa-512x512.png" />
+    <meta property="og:image:secure_url" content="__CANONICAL_URL__pwa-512x512.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Prospecto by XivIoT — Logotipo oficial" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Prospecto — Prospectos oficiales de medicamentos en lectura clara" />
+    <meta name="twitter:title" content="Prospecto by XivIoT — Prospectos oficiales de medicamentos" />
     <meta
       name="twitter:description"
-      content="Consulta los prospectos oficiales de CIMA AEMPS en lectura clara y comprensible: para qué sirve, cómo tomarlo, efectos secundarios y botiquín offline."
+      content="Consulta los prospectos oficiales de medicamentos (CIMA AEMPS) en lectura clara con Prospecto by XivIoT: dosis, avisos, efectos y botiquín offline."
     />
     <meta name="twitter:image" content="__CANONICAL_URL__pwa-512x512.png" />
+    <meta name="twitter:image:alt" content="Prospecto by XivIoT — Logotipo oficial" />
 
     <!-- Icons & Manifest -->
     <link rel="manifest" href="__BASE__manifest.webmanifest" />
@@ -74,21 +91,58 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Organization",
+            "@id": "__CANONICAL_URL__#organization",
+            "name": "XivIoT",
+            "url": "__CANONICAL_URL__",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "__CANONICAL_URL__pwa-512x512.png",
+              "width": 512,
+              "height": 512
+            }
+          },
+          {
             "@type": "WebSite",
             "@id": "__CANONICAL_URL__#website",
             "url": "__CANONICAL_URL__",
-            "name": "Prospecto",
-            "inLanguage": "es-ES"
+            "name": "Prospecto by XivIoT",
+            "alternateName": "Prospecto by XivIoT — Prospectos oficiales de medicamentos",
+            "inLanguage": "es-ES",
+            "publisher": {
+              "@id": "__CANONICAL_URL__#organization"
+            },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "__CANONICAL_URL__?med={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
           },
           {
             "@type": "WebApplication",
             "@id": "__CANONICAL_URL__#app",
-            "name": "Prospecto",
+            "name": "Prospecto by XivIoT",
             "url": "__CANONICAL_URL__",
             "applicationCategory": "HealthApplication",
             "operatingSystem": "All",
             "inLanguage": "es-ES",
-            "description": "Aplicación web progresiva para consultar los prospectos oficiales de CIMA AEMPS en lectura clara y estructurada.",
+            "isAccessibleForFree": true,
+            "browserRequirements": "Requires JavaScript. Progressive Web App.",
+            "image": "__CANONICAL_URL__pwa-512x512.png",
+            "screenshot": "__CANONICAL_URL__pwa-512x512.png",
+            "author": {
+              "@id": "__CANONICAL_URL__#organization"
+            },
+            "publisher": {
+              "@id": "__CANONICAL_URL__#organization"
+            },
+            "description": "Consulta los prospectos oficiales de medicamentos (CIMA AEMPS) en lectura clara con Prospecto by XivIoT: dosis, avisos, efectos secundarios y botiquín offline.",
+            "featureList": [
+              "Búsqueda por nombre, principio activo o Código Nacional",
+              "Resumen claro y prospecto completo oficial de la AEMPS",
+              "Calculadora visual de próxima toma y lectura en voz alta",
+              "Botiquín personal guardado para consulta sin conexión"
+            ],
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -99,8 +153,14 @@
             "@type": "MedicalWebPage",
             "@id": "__CANONICAL_URL__#webpage",
             "url": "__CANONICAL_URL__",
-            "name": "Prospecto — Prospectos oficiales de medicamentos",
+            "name": "Prospecto by XivIoT — Prospectos oficiales de medicamentos",
             "inLanguage": "es-ES",
+            "isPartOf": {
+              "@id": "__CANONICAL_URL__#website"
+            },
+            "publisher": {
+              "@id": "__CANONICAL_URL__#organization"
+            },
             "about": {
               "@type": "MedicalEntity",
               "name": "Prospectos oficiales de medicamentos autorizados en España (AEMPS CIMA)"
@@ -112,13 +172,13 @@
               {
                 "@type": "ListItem",
                 "position": 1,
-                "name": "Inicio",
+                "name": "Prospecto by XivIoT",
                 "item": "__CANONICAL_URL__"
               },
               {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "Buscador de prospectos",
+                "name": "Buscador de prospectos oficiales",
                 "item": "__CANONICAL_URL__"
               }
             ]
@@ -128,26 +188,26 @@
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "¿De dónde proceden los prospectos de Prospecto?",
+                "name": "¿De dónde proceden los prospectos de Prospecto by XivIoT?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Toda la información procede directamente de los documentos oficiales publicados por la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) a través de CIMA."
+                  "text": "Toda la información mostrada en Prospecto by XivIoT procede directamente de los documentos oficiales publicados por la Agencia Española de Medicamentos y Productos Sanitarios (AEMPS) a través de CIMA."
                 }
               },
               {
                 "@type": "Question",
-                "name": "¿Puedo consultar medicamentos sin conexión a internet?",
+                "name": "¿Puedo consultar medicamentos sin conexión en Prospecto by XivIoT?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Sí. Prospecto incluye medicamentos frecuentes precargados y conserva en tu dispositivo los medicamentos que guardes en tu Botiquín para consultarlos incluso Offline."
+                  "text": "Sí. Prospecto by XivIoT incluye medicamentos frecuentes precargados y conserva en tu dispositivo los medicamentos que guardes en tu Botiquín para consultarlos incluso Offline."
                 }
               },
               {
                 "@type": "Question",
-                "name": "¿Cómo busco por Código Nacional?",
+                "name": "¿Cómo busco un medicamento por Código Nacional en Prospecto by XivIoT?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Introduce los 6 dígitos del Código Nacional que aparece en la caja del medicamento en el buscador para abrir directamente su ficha y prospecto oficial."
+                  "text": "Introduce los 6 dígitos del Código Nacional que aparece en la caja del medicamento en el buscador de Prospecto by XivIoT para abrir directamente su ficha y prospecto oficial."
                 }
               }
             ]
@@ -160,12 +220,12 @@
     <div id="app"></div>
     <noscript>
       <main style="max-width: 720px; margin: 2rem auto; padding: 1.5rem; font-family: system-ui, sans-serif; line-height: 1.6;">
-        <h1>Prospecto — Prospectos oficiales de medicamentos</h1>
+        <h1>Prospecto by XivIoT — Prospectos oficiales de medicamentos</h1>
         <p>
-          Consulta los prospectos oficiales de medicamentos autorizados por la AEMPS (CIMA) en un formato claro,
-          estructurado y comprensible: para qué sirve, cómo tomarlo, precauciones y posibles efectos adversos.
+          Consulta los prospectos oficiales de medicamentos autorizados por la AEMPS (CIMA) en Prospecto by XivIoT:
+          para qué sirve cada medicamento, cómo tomarlo, precauciones, frecuencia de efectos adversos y botiquín offline.
         </p>
-        <p>Activa JavaScript en tu navegador para utilizar el buscador interactivo, el lector de voz y tu botiquín offline.</p>
+        <p>Activa JavaScript en tu navegador para utilizar el buscador interactivo, el lector de voz y tu botiquín offline de Prospecto by XivIoT.</p>
       </main>
     </noscript>
     <script type="module" src="/src/main.ts"></script>

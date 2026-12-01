@@ -13,10 +13,10 @@ function normalizeBase(raw?: string): string {
 function buildManifest(base: string) {
   return {
     id: base,
-    name: 'Prospecto — Prospectos oficiales de medicamentos',
-    short_name: 'Prospecto',
+    name: 'Prospecto by XivIoT — Prospectos oficiales de medicamentos',
+    short_name: 'Prospecto by XivIoT',
     description:
-      'Consulta los prospectos oficiales de medicamentos de CIMA AEMPS en lectura clara, estructurada y accesible incluso sin conexión.',
+      'Consulta los prospectos oficiales de medicamentos (CIMA AEMPS) en lectura clara con Prospecto by XivIoT, incluso sin conexión.',
     lang: 'es',
     start_url: base,
     scope: base,
@@ -122,7 +122,13 @@ function prospectoPwaAssetsPlugin(base: string, siteOrigin: string): Plugin {
 export default defineConfig(({mode}) => {
   const env = loadEnv(mode, process.cwd(), '');
   const base = normalizeBase(process.env.VITE_BASE_PATH || env.VITE_BASE_PATH || '/');
-  const siteOrigin = 'https://xivitoo.github.io';
+  const isGhPages = base === '/prospecto/';
+  const siteOrigin = (
+    process.env.VITE_SITE_URL ||
+    env.VITE_SITE_URL ||
+    (!isGhPages ? process.env.APP_URL || env.APP_URL : '') ||
+    'https://xivitoo.github.io'
+  ).replace(/\/$/, '');
 
   return {
     base,

@@ -81,7 +81,10 @@ export class LeafletViewer {
     this.container.innerHTML = `
       <div class="mx-auto flex max-w-2xl flex-col items-center justify-center py-10 text-center sm:py-16">
         <div class="rounded-3xl border border-neutral-200 bg-white/95 p-6 sm:p-8 dark:border-neutral-800 dark:bg-[#171717]/95">
-          <h1 class="text-xl font-bold tracking-tight text-neutral-950 sm:text-2xl dark:text-neutral-100" style="text-wrap: balance;">
+          <p class="text-xs font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
+            Prospecto by XivIoT
+          </p>
+          <h1 class="mt-1.5 text-xl font-bold tracking-tight text-neutral-950 sm:text-2xl dark:text-neutral-100" style="text-wrap: balance;">
             Prospectos oficiales en lectura clara
           </h1>
           <p class="mt-2.5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
@@ -148,7 +151,7 @@ export class LeafletViewer {
     const deepUrl = new URL(window.location.href);
     deepUrl.searchParams.set('med', detail.nregistro);
     const whatsappHref = `https://wa.me/?text=${encodeURIComponent(
-      `Prospecto de ${formatShortMedName(detail.nombre)}: ${deepUrl.toString()}`,
+      `Prospecto by XivIoT — ${formatShortMedName(detail.nombre)}: ${deepUrl.toString()}`,
     )}`;
 
     const alertsHtml = this.buildAlertCards(detail, parsed.photosensitivity);
@@ -287,7 +290,7 @@ export class LeafletViewer {
 
         <!-- Aviso médico discreto -->
         <footer class="px-2 text-center text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
-          Información procedente de los prospectos oficiales publicados por la AEMPS (CIMA). Este contenido es meramente informativo y no sustituye en ningún caso el criterio de tu médico o farmacéutico.
+          <strong>Prospecto by XivIoT</strong> · Información procedente de los prospectos oficiales publicados por la AEMPS (CIMA). Este contenido es meramente informativo y no sustituye en ningún caso el criterio de tu médico o farmacéutico.
         </footer>
       </article>
     `;

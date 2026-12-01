@@ -16,10 +16,10 @@ export class QuickStartModal {
       'fixed inset-0 z-50 flex items-center justify-center bg-neutral-50/98 p-4 backdrop-blur-md dark:bg-[#0f0f0f]/98';
 
     wrapper.innerHTML = `
-      <div class="scale-text-scope w-full max-w-lg rounded-3xl border border-neutral-200 bg-white/95 p-6 shadow-2xl dark:border-neutral-800 dark:bg-[#171717]/95" role="dialog" aria-modal="true" aria-label="Selector rápido de medicamentos">
+      <div class="scale-text-scope w-full max-w-lg rounded-3xl border border-neutral-200 bg-white/95 p-6 shadow-2xl dark:border-neutral-800 dark:bg-[#171717]/95" role="dialog" aria-modal="true" aria-label="Selector rápido de Prospecto by XivIoT">
         <div class="flex items-center justify-between gap-3">
           <div class="h-11 w-11 overflow-hidden rounded-xl bg-black ring-1 ring-neutral-200 dark:ring-neutral-800">
-            <img src="${LOGO_URL}" alt="Prospecto" class="mono-filter h-full w-full object-cover" />
+            <img src="${LOGO_URL}" alt="Prospecto by XivIoT" class="mono-filter h-full w-full object-cover" />
           </div>
           <button
             type="button"

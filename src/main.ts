@@ -48,7 +48,9 @@ import type {
   ViewerSectionTab,
 } from './types.ts';
 
-const DEFAULT_TITLE = 'Prospecto — Prospectos oficiales de medicamentos en lectura clara';
+const DEFAULT_TITLE = 'Prospecto by XivIoT — Prospectos oficiales de medicamentos';
+const DEFAULT_DESCRIPTION =
+  'Consulta los prospectos oficiales de medicamentos (CIMA AEMPS) en lectura clara con Prospecto by XivIoT: dosis, avisos, efectos y botiquín offline.';
 
 interface AppState {
   theme: ThemeMode;
@@ -166,6 +168,7 @@ class ProspectoApp {
     } else if (targetMed) {
       this.viewer?.renderOfflineError(() => this.openOfflineBackupView());
     } else {
+      this.updateDocumentSeo(null);
       this.viewer?.renderEmpty();
     }
   }
@@ -174,9 +177,9 @@ class ProspectoApp {
     this.root.innerHTML = `
       <div class="flex h-[100dvh] w-full flex-col items-center justify-center bg-neutral-100 p-6 dark:bg-[#0f0f0f]">
         <div class="h-20 w-20 overflow-hidden rounded-3xl bg-black shadow-lg ring-1 ring-neutral-200 dark:ring-neutral-800">
-          <img src="${LOGO_URL}" alt="Prospecto" class="mono-filter h-full w-full object-cover" />
+          <img src="${LOGO_URL}" alt="Prospecto by XivIoT" title="Prospecto by XivIoT" class="mono-filter h-full w-full object-cover" />
         </div>
-        <div class="mt-6 h-7 w-7 animate-spin rounded-full border-2 border-neutral-300 border-t-neutral-950 dark:border-neutral-700 dark:border-t-white" aria-label="Cargando prospecto"></div>
+        <div class="mt-6 h-7 w-7 animate-spin rounded-full border-2 border-neutral-300 border-t-neutral-950 dark:border-neutral-700 dark:border-t-white" aria-label="Cargando Prospecto by XivIoT"></div>
       </div>
     `;
   }
@@ -191,8 +194,8 @@ class ProspectoApp {
         <aside class="hidden h-full shrink-0 flex-col border-r border-neutral-200 bg-white/95 lg:flex lg:w-[410px] dark:border-neutral-800 dark:bg-[#171717]/95">
           <!-- Cabecera limpia con únicamente el logotipo cuadrado redondeado -->
           <div class="flex items-center border-b border-neutral-200 px-4 py-3 pt-safe dark:border-neutral-800">
-            <div class="h-11 w-11 overflow-hidden rounded-xl bg-black ring-1 ring-neutral-200 dark:ring-neutral-800">
-              <img src="${LOGO_URL}" alt="Prospecto" class="mono-filter h-full w-full object-cover" />
+            <div class="h-11 w-11 overflow-hidden rounded-xl bg-black ring-1 ring-neutral-200 dark:ring-neutral-800" title="Prospecto by XivIoT">
+              <img src="${LOGO_URL}" alt="Prospecto by XivIoT" class="mono-filter h-full w-full object-cover" />
             </div>
           </div>
 
@@ -511,9 +514,9 @@ class ProspectoApp {
 
   private getStatusLineText(): string {
     if (this.state.connection === 'offline' || this.state.loadedBundle?.offlineSource) {
-      return 'Offline · Botiquín y respaldo local';
+      return 'Offline · Prospecto by XivIoT';
     }
-    return 'Online · Prospectos oficiales';
+    return 'Online · Prospecto by XivIoT';
   }
 
   private getSheetTitle(): string {
@@ -819,6 +822,75 @@ class ProspectoApp {
     this.syncAllPanels();
   }
 
+  private updateDocumentSeo(bundle?: LoadedMedicineBundle | null): void {
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector<HTMLMetaElement>(selector);
+      if (el) el.content = content;
+    };
+
+    const baseCanonical = window.location.origin + window.location.pathname;
+    let title = DEFAULT_TITLE;
+    let description = DEFAULT_DESCRIPTION;
+    let canonical = baseCanonical;
+
+    if (bundle) {
+      const shortName = formatShortMedName(bundle.detail.nombre);
+      const pactivos = bundle.detail.pactivos ? ` (${bundle.detail.pactivos})` : '';
+      title = `${shortName} — Prospecto by XivIoT`;
+      description = `Prospecto oficial de ${shortName}${pactivos} en Prospecto by XivIoT: para qué sirve, cómo tomarlo, precauciones y efectos adversos.`;
+      if (description.length > 160) {
+        description = `${description.slice(0, 157)}…`;
+      }
+      const urlObj = new URL(baseCanonical);
+      urlObj.searchParams.set('med', bundle.detail.nregistro);
+      canonical = urlObj.toString();
+    }
+
+    document.title = title;
+    setMeta('meta[name="description"]', description);
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[property="og:description"]', description);
+    setMeta('meta[property="og:url"]', canonical);
+    setMeta('meta[name="twitter:title"]', title);
+    setMeta('meta[name="twitter:description"]', description);
+
+    const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.href = canonical;
+
+    const existingDynamicLd = document.getElementById('dynamic-med-ld');
+    if (bundle) {
+      const shortName = formatShortMedName(bundle.detail.nombre);
+      const ldScript = existingDynamicLd || document.createElement('script');
+      ldScript.id = 'dynamic-med-ld';
+      ldScript.setAttribute('type', 'application/ld+json');
+      ldScript.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Drug',
+        name: shortName,
+        activeIngredient: bundle.detail.pactivos || undefined,
+        manufacturer: bundle.detail.labtitular
+          ? { '@type': 'Organization', name: bundle.detail.labtitular }
+          : undefined,
+        administrationRoute: (bundle.detail.viasAdministracion || [])
+          .map((v) => v.nombre)
+          .filter(Boolean)
+          .join(', ') || undefined,
+        prescriptionStatus: bundle.detail.receta ? 'PrescriptionOnly' : 'OTC',
+        description,
+        url: canonical,
+        isPartOf: {
+          '@type': 'WebApplication',
+          name: 'Prospecto by XivIoT',
+        },
+      });
+      if (!existingDynamicLd) {
+        document.head.appendChild(ldScript);
+      }
+    } else if (existingDynamicLd) {
+      existingDynamicLd.remove();
+    }
+  }
+
   private async loadMedicine(nregistro: string, silent = false): Promise<void> {
     this.state.selectedNregistro = nregistro;
     if (!silent) {
@@ -833,14 +905,14 @@ class ProspectoApp {
       saveLastMed(nregistro);
       setQuickStarted(this.state.searchFilter);
       recordHistory(bundle.detail);
-      document.title = `${formatShortMedName(bundle.detail.nombre)} — Prospecto`;
 
       const nextUrl = new URL(window.location.href);
       nextUrl.searchParams.set('med', nregistro);
       window.history.replaceState({}, '', nextUrl.toString());
+      this.updateDocumentSeo(bundle);
     } catch {
       this.state.loadedBundle = null;
-      document.title = DEFAULT_TITLE;
+      this.updateDocumentSeo(null);
     }
   }
 

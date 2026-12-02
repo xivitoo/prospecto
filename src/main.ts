@@ -1,4 +1,5 @@
 import './index.css';
+import { KofiManager } from './components/KofiManager.ts';
 import { LeafletViewer } from './components/LeafletViewer.ts';
 import { MedPanelContent } from './components/MedPanelContent.ts';
 import { PWAInstallManager } from './components/PWAInstallManager.ts';
@@ -119,6 +120,7 @@ class ProspectoApp {
       this.syncTabsUI();
     });
 
+    new KofiManager();
     this.setupServiceWorker();
     this.boot();
   }

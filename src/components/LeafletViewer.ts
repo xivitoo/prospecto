@@ -2,6 +2,8 @@ import {
   escapeHtml,
   formatShortMedName,
   getMedMonogram,
+  KOFI_CUP_SVG,
+  KOFI_DONATION_URL,
   QUICK_CABINET_TAGS,
 } from '../constants.ts';
 import type { LoadedMedicineBundle, SavedCabinetItem, ViewerSectionTab } from '../types.ts';
@@ -49,6 +51,26 @@ export class LeafletViewer {
     `;
   }
 
+  private renderFooterHtml(): string {
+    return `
+      <footer class="mt-6 flex flex-col items-center gap-3 border-t border-neutral-200 px-2 pt-5 pb-2 text-center text-xs leading-relaxed text-neutral-500 dark:border-neutral-800 dark:text-neutral-400">
+        <p>
+          <strong>Prospecto by XivIoT</strong> · Información procedente de los prospectos oficiales publicados por la AEMPS (CIMA). Este contenido es meramente informativo y no sustituye en ningún caso el criterio de tu médico o farmacéutico.
+        </p>
+        <a
+          href="${KOFI_DONATION_URL}"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Apoyar a Prospecto by XivIoT con una donación en Ko-fi"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-neutral-200 bg-white/95 px-4 text-xs font-semibold text-neutral-950 shadow-sm transition duration-150 hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] dark:border-neutral-800 dark:bg-[#171717]/95 dark:text-neutral-100 dark:hover:bg-[#1c1c1c] dark:focus-visible:ring-white"
+        >
+          ${KOFI_CUP_SVG}
+          <span>Donación</span>
+        </a>
+      </footer>
+    `;
+  }
+
   public renderOfflineError(onShowOffline: () => void): void {
     this.chartInstance?.destroy();
     this.chartInstance = null;
@@ -68,6 +90,7 @@ export class LeafletViewer {
             </button>
           </div>
         </div>
+        ${this.renderFooterHtml()}
       </div>
     `;
     this.container.querySelector('[data-viewer-retry]')?.addEventListener('click', () => this.callbacks.onRetryOnline());
@@ -105,6 +128,7 @@ export class LeafletViewer {
             </div>
           </div>
         </div>
+        ${this.renderFooterHtml()}
       </div>
     `;
   }
@@ -288,10 +312,8 @@ export class LeafletViewer {
           </dl>
         </section>
 
-        <!-- Aviso médico discreto -->
-        <footer class="px-2 text-center text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
-          <strong>Prospecto by XivIoT</strong> · Información procedente de los prospectos oficiales publicados por la AEMPS (CIMA). Este contenido es meramente informativo y no sustituye en ningún caso el criterio de tu médico o farmacéutico.
-        </footer>
+        <!-- Pie de página y apoyo al proyecto -->
+        ${this.renderFooterHtml()}
       </article>
     `;
 

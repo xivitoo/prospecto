@@ -6,6 +6,11 @@ export const LOGO_URL = `${BASE_URL}assets/aistudio/Gemini_Generated_Image_cdk6g
 
 export const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutos
 
+export const KOFI_DONATION_URL = 'https://ko-fi.com/U1D02BMLEE';
+
+export const KOFI_CUP_SVG =
+  '<svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h15v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M10.5 11.2c-.6-.7-1.7-.7-2.2 0-.5.6-.4 1.6.2 2.2l2 1.8 2-1.8c.6-.6.7-1.6.2-2.2-.5-.7-1.6-.7-2.2 0Z" fill="currentColor" stroke="none"/></svg>';
+
 export const QUICK_CABINET_TAGS = ['🏠 Casa', '✈️ Viaje', '💼 Trabajo'] as const;
 
 export const VIEWER_TABS: { id: ViewerSectionTab; label: string; shortLabel: string }[] = [

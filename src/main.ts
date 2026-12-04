@@ -10,6 +10,7 @@ import {
   escapeHtml,
   formatShortMedName,
   LOGO_URL,
+  renderBackToSuiteLink,
   SEARCH_FILTERS,
   VIEWER_TABS,
 } from './constants.ts';
@@ -194,11 +195,15 @@ class ProspectoApp {
       <div class="flex h-[100dvh] w-full overflow-hidden bg-neutral-100 text-neutral-950 dark:bg-[#0f0f0f] dark:text-neutral-100">
         <!-- Panel lateral izquierdo fijo en escritorio -->
         <aside class="hidden h-full shrink-0 flex-col border-r border-neutral-200 bg-white/95 lg:flex lg:w-[410px] dark:border-neutral-800 dark:bg-[#171717]/95">
-          <!-- Cabecera limpia con únicamente el logotipo cuadrado redondeado -->
-          <div class="flex items-center border-b border-neutral-200 px-4 py-3 pt-safe dark:border-neutral-800">
-            <div class="h-11 w-11 overflow-hidden rounded-xl bg-black ring-1 ring-neutral-200 dark:ring-neutral-800" title="Prospecto by XivIoT">
-              <img src="${LOGO_URL}" alt="Prospecto by XivIoT" class="mono-filter h-full w-full object-cover" />
+          <!-- Cabecera con marca y botón Volver a la Suite -->
+          <div class="flex items-center justify-between gap-2 border-b border-neutral-200 px-4 py-3 pt-safe dark:border-neutral-800">
+            <div class="flex min-w-0 items-center gap-2.5" title="Prospecto by XivIoT">
+              <div class="h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-black ring-1 ring-neutral-200 dark:ring-neutral-800">
+                <img src="${LOGO_URL}" alt="Prospecto by XivIoT" class="mono-filter h-full w-full object-cover" />
+              </div>
+              <span class="min-w-0 truncate text-sm font-bold tracking-tight text-neutral-950 dark:text-neutral-100">Prospecto by XivIoT</span>
             </div>
+            ${renderBackToSuiteLink(false)}
           </div>
 
           <!-- Cuerpo central con scroll interno fluido y discreto -->
@@ -218,6 +223,17 @@ class ProspectoApp {
           <!-- Controles flotantes centrados arriba -->
           <header class="pointer-events-none absolute inset-x-0 top-0 z-20 pt-safe">
             <div class="mx-auto max-w-4xl space-y-2 px-3 sm:px-5">
+              <!-- Fila superior móvil: marca compacta + Volver a la Suite -->
+              <div class="pointer-events-auto flex items-center justify-between gap-2 rounded-2xl bg-white/92 px-2.5 py-1.5 shadow-md ring-1 ring-black/10 backdrop-blur-md lg:hidden dark:bg-[#171717]/92 dark:ring-white/15">
+                <div class="flex min-w-0 items-center gap-2">
+                  <div class="h-8 w-8 shrink-0 overflow-hidden rounded-lg bg-black ring-1 ring-neutral-200 dark:ring-neutral-800">
+                    <img src="${LOGO_URL}" alt="Prospecto by XivIoT" class="mono-filter h-full w-full object-cover" />
+                  </div>
+                  <span class="min-w-0 truncate text-xs font-bold tracking-tight text-neutral-950 dark:text-neutral-100">Prospecto by XivIoT</span>
+                </div>
+                ${renderBackToSuiteLink(true)}
+              </div>
+
               <!-- Fila 1: selector compacto izquierda + acciones cuadradas derecha -->
               <div class="pointer-events-auto flex items-center justify-between gap-2">
                 <button
@@ -279,7 +295,7 @@ class ProspectoApp {
           <!-- Contenedor desplazable del prospecto -->
           <main
             id="leaflet-scroll-container"
-            class="native-scroll scale-text-scope h-full w-full overflow-y-auto px-3.5 pt-36 pb-40 sm:px-6 lg:px-8 lg:pb-20"
+            class="native-scroll scale-text-scope h-full w-full overflow-y-auto px-3.5 pt-48 pb-40 sm:px-6 lg:px-8 lg:pt-36 lg:pb-20"
           ></main>
 
           <!-- Controles secundarios flotantes en la esquina inferior derecha (escritorio) -->

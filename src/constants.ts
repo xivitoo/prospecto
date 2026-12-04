@@ -8,6 +8,27 @@ export const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutos
 
 export const KOFI_DONATION_URL = 'https://ko-fi.com/U1D02BMLEE';
 
+export const SUITE_HOME_URL = 'https://xivitoo.github.io/';
+
+export const ARROW_LEFT_SVG =
+  '<svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>';
+
+export function renderBackToSuiteLink(compact = false): string {
+  const sizeClass = compact
+    ? 'h-9 px-2.5 text-xs gap-1.5'
+    : 'min-h-[44px] px-3 text-xs gap-2';
+  return `
+    <a
+      href="${SUITE_HOME_URL}"
+      aria-label="Volver a la Suite"
+      class="inline-flex shrink-0 items-center whitespace-nowrap rounded-xl border border-neutral-200 bg-neutral-50 font-semibold text-neutral-800 transition duration-150 hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700 dark:focus-visible:ring-white ${sizeClass}"
+    >
+      ${ARROW_LEFT_SVG}
+      <span>Volver a la Suite</span>
+    </a>
+  `;
+}
+
 export const KOFI_CUP_SVG =
   '<svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h15v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M10.5 11.2c-.6-.7-1.7-.7-2.2 0-.5.6-.4 1.6.2 2.2l2 1.8 2-1.8c.6-.6.7-1.6.2-2.2-.5-.7-1.6-.7-2.2 0Z" fill="currentColor" stroke="none"/></svg>';
 

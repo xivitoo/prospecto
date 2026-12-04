@@ -1,4 +1,4 @@
-import { LOGO_URL, SEARCH_FILTERS } from '../constants.ts';
+import { LOGO_URL, renderBackToSuiteLink, SEARCH_FILTERS } from '../constants.ts';
 import type { SearchFilter } from '../types.ts';
 
 export class QuickStartModal {
@@ -17,18 +17,24 @@ export class QuickStartModal {
 
     wrapper.innerHTML = `
       <div class="scale-text-scope w-full max-w-lg rounded-3xl border border-neutral-200 bg-white/95 p-6 shadow-2xl dark:border-neutral-800 dark:bg-[#171717]/95" role="dialog" aria-modal="true" aria-label="Selector rápido de Prospecto by XivIoT">
-        <div class="flex items-center justify-between gap-3">
-          <div class="h-11 w-11 overflow-hidden rounded-xl bg-black ring-1 ring-neutral-200 dark:ring-neutral-800">
-            <img src="${LOGO_URL}" alt="Prospecto by XivIoT" class="mono-filter h-full w-full object-cover" />
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex min-w-0 items-center gap-2.5">
+            <div class="h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-black ring-1 ring-neutral-200 dark:ring-neutral-800">
+              <img src="${LOGO_URL}" alt="Prospecto by XivIoT" class="mono-filter h-full w-full object-cover" />
+            </div>
+            <span class="min-w-0 truncate text-sm font-bold tracking-tight text-neutral-950 dark:text-neutral-100">Prospecto by XivIoT</span>
           </div>
-          <button
-            type="button"
-            data-qs-close
-            aria-label="Cerrar selector inicial"
-            class="flex h-11 w-11 items-center justify-center rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-700 transition duration-150 hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] dark:border-neutral-800 dark:bg-[#1c1c1c] dark:text-neutral-200 dark:hover:bg-neutral-800 dark:focus-visible:ring-white"
-          >
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
+          <div class="flex shrink-0 items-center gap-2">
+            ${renderBackToSuiteLink(false)}
+            <button
+              type="button"
+              data-qs-close
+              aria-label="Cerrar selector inicial"
+              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-700 transition duration-150 hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 active:scale-[0.98] dark:border-neutral-800 dark:bg-[#1c1c1c] dark:text-neutral-200 dark:hover:bg-neutral-800 dark:focus-visible:ring-white"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
         </div>
 
         <form data-qs-form class="mt-5">

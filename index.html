@@ -219,14 +219,33 @@
   <body class="bg-neutral-100 text-neutral-950 dark:bg-[#0f0f0f] dark:text-neutral-100 antialiased selection:bg-neutral-900 selection:text-white dark:selection:bg-white dark:selection:text-neutral-950">
     <div id="app"></div>
     <noscript>
-      <main style="max-width: 720px; margin: 2rem auto; padding: 1.5rem; font-family: system-ui, sans-serif; line-height: 1.6;">
-        <h1>Prospecto by XivIoT — Prospectos oficiales de medicamentos</h1>
-        <p>
-          Consulta los prospectos oficiales de medicamentos autorizados por la AEMPS (CIMA) en Prospecto by XivIoT:
-          para qué sirve cada medicamento, cómo tomarlo, precauciones, frecuencia de efectos adversos y botiquín offline.
-        </p>
-        <p>Activa JavaScript en tu navegador para utilizar el buscador interactivo, el lector de voz y tu botiquín offline de Prospecto by XivIoT.</p>
-      </main>
+      <div class="mx-auto max-w-3xl px-6 py-8">
+        <header class="mb-6 flex items-center justify-between gap-3 border-b border-neutral-200 pb-4 dark:border-neutral-800">
+          <span class="min-w-0 truncate text-base font-bold tracking-tight text-neutral-950 dark:text-neutral-100">
+            Prospecto by XivIoT
+          </span>
+          <a
+            href="https://xivitoo.github.io/"
+            aria-label="Volver a la Suite"
+            class="inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-neutral-200 bg-neutral-50 px-3 text-xs font-semibold text-neutral-800 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
+          >
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            <span>Volver a la Suite</span>
+          </a>
+        </header>
+        <main class="space-y-4 leading-relaxed">
+          <h1 class="text-2xl font-bold text-neutral-950 dark:text-neutral-100">
+            Prospecto by XivIoT — Prospectos oficiales de medicamentos
+          </h1>
+          <p class="text-sm text-neutral-700 dark:text-neutral-300">
+            Consulta los prospectos oficiales de medicamentos autorizados por la AEMPS (CIMA) en Prospecto by XivIoT:
+            para qué sirve cada medicamento, cómo tomarlo, precauciones, frecuencia de efectos adversos y botiquín offline.
+          </p>
+          <p class="text-sm text-neutral-600 dark:text-neutral-400">
+            Activa JavaScript en tu navegador para utilizar el buscador interactivo, el lector de voz y tu botiquín offline de Prospecto by XivIoT.
+          </p>
+        </main>
+      </div>
     </noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>

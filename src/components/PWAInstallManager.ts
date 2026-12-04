@@ -1,4 +1,4 @@
-import { LOGO_URL } from '../constants.ts';
+import { LOGO_URL, renderBackToSuiteLink } from '../constants.ts';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -96,18 +96,23 @@ export class PWAInstallManager {
       'fixed inset-0 z-50 flex items-center justify-center bg-neutral-50/98 p-4 backdrop-blur-md dark:bg-[#0f0f0f]/98';
     modal.innerHTML = `
       <div class="scale-text-scope w-full max-w-sm rounded-3xl border border-neutral-200 bg-white p-6 shadow-2xl dark:border-neutral-800 dark:bg-[#171717]" role="dialog" aria-modal="true" aria-labelledby="ios-install-title">
-        <div class="mb-4 flex items-center justify-between">
-          <div class="h-11 w-11 overflow-hidden rounded-xl bg-black ring-1 ring-neutral-200 dark:ring-neutral-800">
-            <img src="${LOGO_URL}" alt="Prospecto by XivIoT" class="mono-filter h-full w-full object-cover" />
+        <div class="mb-4 flex items-center justify-between gap-2">
+          <div class="flex min-w-0 items-center gap-2">
+            <div class="h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-black ring-1 ring-neutral-200 dark:ring-neutral-800">
+              <img src="${LOGO_URL}" alt="Prospecto by XivIoT" class="mono-filter h-full w-full object-cover" />
+            </div>
           </div>
-          <button
-            type="button"
-            data-close-ios-x
-            aria-label="Cerrar"
-            class="flex h-11 w-11 items-center justify-center rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-700 transition duration-150 hover:bg-neutral-100 active:scale-[0.98] dark:border-neutral-800 dark:bg-[#1c1c1c] dark:text-neutral-200 dark:hover:bg-neutral-800"
-          >
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
+          <div class="flex shrink-0 items-center gap-2">
+            ${renderBackToSuiteLink(false)}
+            <button
+              type="button"
+              data-close-ios-x
+              aria-label="Cerrar"
+              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-700 transition duration-150 hover:bg-neutral-100 active:scale-[0.98] dark:border-neutral-800 dark:bg-[#1c1c1c] dark:text-neutral-200 dark:hover:bg-neutral-800"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
         </div>
         <h3 id="ios-install-title" class="text-base font-bold text-neutral-950 dark:text-neutral-100">Instalar Prospecto by XivIoT en iPhone o iPad</h3>
         <ol class="mt-3 space-y-2.5 text-sm text-neutral-600 dark:text-neutral-300">
